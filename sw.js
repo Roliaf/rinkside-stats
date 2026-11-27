@@ -1,7 +1,7 @@
 /* Rinkside Stats offline support.
    Change VERSION whenever you upload new app files, so tablets pick up the update. */
-const VERSION = 'rinkside-v8';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'html2canvas.min.js', 'jspdf.umd.min.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const VERSION = 'rinkside-v9';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'html2canvas.min.js', 'jspdf.umd.min.js', 'icon-badger-192.png', 'icon-badger-512.png', 'icon-badger-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
