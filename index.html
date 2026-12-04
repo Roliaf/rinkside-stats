@@ -209,6 +209,11 @@ select.in{padding:0 8px}
 .fodot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #0F172A;background:rgba(214,40,40,.18);z-index:3}
 .fodot::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#D62828}
 .fodot.on{background:#FBBF24;box-shadow:0 0 0 4px rgba(251,191,36,.45)}
+.fodot.icehint{background:#7DD3FC;box-shadow:0 0 0 6px rgba(56,189,248,.45);animation:icepulse 1.2s ease-in-out infinite}
+@keyframes icepulse{50%{box-shadow:0 0 0 11px rgba(56,189,248,.18)}}
+.small4 button.icebtn{background:#0EA5E9;border-color:#0369A1;color:#FFFFFF;font-weight:800}
+.icepick{height:220px;border-radius:18px;border:4px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--num);font-weight:800;font-size:34px}
+.icepick em{font-family:var(--sans);font-style:normal;font-size:13px;font-weight:600;opacity:.85}
 .fomenu{display:flex;flex-direction:column;gap:8px}
 .focol .band{display:flex;align-items:center;gap:8px;border-radius:9px;padding:6px 8px;font-size:15px}
 .fo3{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:12px;align-items:stretch}
@@ -584,9 +589,9 @@ function computeStats(g, upto) {
   const lastIdx = upto ? all.indexOf(upto) : all.length - 1;
   const periods = all.slice(0, lastIdx + 1);
   const inP = (p) => periods.indexOf(p) >= 0;
-  const blankT = () => ({ goals: {}, sog: {}, hits: {}, tos: {}, pim: {}, att: {}, fow: {}, fol: {}, ppg: 0, ppo: 0, shg: 0, eng: 0, sogStr: { EV: 0, PP: 0, SH: 0 }, fo: { w: 0, l: 0, off: { w: 0, l: 0 }, def: { w: 0, l: 0 }, neu: { w: 0, l: 0 } } });
+  const blankT = () => ({ goals: {}, sog: {}, hits: {}, tos: {}, ice: {}, pim: {}, att: {}, fow: {}, fol: {}, ppg: 0, ppo: 0, shg: 0, eng: 0, sogStr: { EV: 0, PP: 0, SH: 0 }, fo: { w: 0, l: 0, off: { w: 0, l: 0 }, def: { w: 0, l: 0 }, neu: { w: 0, l: 0 } } });
   const S = { periods, team: { m: blankT(), o: blankT() }, players: { m: {}, o: {} }, goals: [], pens: [], goalies: { m: {}, o: {} }, shots: [], fos: [] };
-  periods.forEach((p) => ['m', 'o'].forEach((t) => { const T = S.team[t]; T.goals[p] = 0; T.sog[p] = 0; T.hits[p] = 0; T.tos[p] = 0; T.pim[p] = 0; T.att[p] = 0; T.fow[p] = 0; T.fol[p] = 0; }));
+  periods.forEach((p) => ['m', 'o'].forEach((t) => { const T = S.team[t]; T.goals[p] = 0; T.sog[p] = 0; T.hits[p] = 0; T.tos[p] = 0; T.ice[p] = 0; T.pim[p] = 0; T.att[p] = 0; T.fow[p] = 0; T.fol[p] = 0; }));
   const pl = (t, pid) => {
     const P = S.players[t];
     if (!P[pid]) { P[pid] = { s: {}, h: {}, to: 0, on: 0, miss: 0, blk: 0, g: 0, a: 0, pim: 0, fow: 0, fol: 0, fz: { off: { w: 0, l: 0 }, def: { w: 0, l: 0 }, neu: { w: 0, l: 0 } } }; periods.forEach((p) => { P[pid].s[p] = 0; P[pid].h[p] = 0; }); }
@@ -618,6 +623,7 @@ function computeStats(g, upto) {
     }
     if (e.type === 'hit') { S.team[e.t].hits[e.period]++; pl(e.t, e.pid).h[e.period]++; continue; }
     if (e.type === 'to') { S.team[e.t].tos[e.period]++; pl(e.t, e.pid).to++; continue; }
+    if (e.type === 'icing') { S.team[e.t].ice[e.period]++; continue; }
     if (e.type === 'pen') { S.team[e.t].pim[e.period] += e.min; pl(e.t, e.pid).pim += e.min; S.pens.push(e); continue; }
     if (e.type === 'fo') {
       const loser = e.win === 'm' ? 'o' : 'm';
@@ -653,7 +659,7 @@ function computeStats(g, upto) {
   S.team.m.ppo = R.ppo.m; S.team.o.ppo = R.ppo.o;
   const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
   S.tot = {};
-  ['m', 'o'].forEach((t) => { const T = S.team[t]; S.tot[t] = { goals: sum(T.goals), sog: sum(T.sog), hits: sum(T.hits), tos: sum(T.tos), pim: sum(T.pim), att: sum(T.att), fow: sum(T.fow), fol: sum(T.fol) }; });
+  ['m', 'o'].forEach((t) => { const T = S.team[t]; S.tot[t] = { goals: sum(T.goals), sog: sum(T.sog), hits: sum(T.hits), tos: sum(T.tos), ice: sum(T.ice), pim: sum(T.pim), att: sum(T.att), fow: sum(T.fow), fol: sum(T.fol) }; });
   S.regMin = regPeriods(g).length * (g.periodLen || 17);
   S.R = R;
   return S;
@@ -896,7 +902,7 @@ function centerHTML(g, S, R) {
     + (g.track.tos ? '<button class="bigbtn" data-a="mode" data-m="to" style="' + big(G.mode === 'to', '#7C3AED', '#FFFFFF') + '">GIVEAWAY</button>' : '')
     + (g.track.pens ? '<button class="bigbtn" data-a="mode" data-m="pen" style="' + big(G.mode === 'pen', '#E11D48', '#FFFFFF') + '">PENALTY</button>' : '')
     + '<button class="bigbtn" data-a="openFO" style="' + big(false, ui.light ? '#0F172A' : '#E5EAF1', ui.light ? '#FFFFFF' : '#0F172A') + '">FACEOFF</button></div>';
-  out += '<div class="small4">' + (g.track.goalies ? '<button data-a="openSheet" data-s="goalie">Goalie</button>' : '') + '<button data-a="openSheet" data-s="skaters">Skaters</button><button data-a="flipIce">Flip ice</button>' + (gview(g).chips === 'full' ? '<button data-a="arrange" class="' + (G.arrange ? 'on' : '') + '">' + (G.arrange ? 'Done' : 'Arrange') + '</button>' : '') + '</div>';
+  out += '<div class="small4">' + (g.track.goalies ? '<button data-a="openSheet" data-s="goalie">Goalie</button>' : '') + '<button data-a="openIcing" class="icebtn">ICING</button><button data-a="openSheet" data-s="skaters">Skaters</button><button data-a="flipIce">Flip ice</button>' + (gview(g).chips === 'full' ? '<button data-a="arrange" class="' + (G.arrange ? 'on' : '') + '">' + (G.arrange ? 'Done' : 'Arrange') + '</button>' : '') + '</div>';
   out += '<div class="rundown" id="rundown"><span class="lbl">Play-by-play · newest first · tap to edit</span>' + rundownHTML(g, R) + '</div>';
   out += '<div class="row" style="gap:8px;flex-shrink:0"><button data-a="undo" style="flex:1;height:48px;border-radius:12px;border:2px solid #D97706;background:transparent;color:var(--gundo);font-weight:800;font-size:15px">Undo</button><button data-a="openEnd" style="flex:1.3;height:48px;border-radius:12px;border:0;background:var(--gink);color:var(--gbg);font-weight:800;font-size:14px">End ' + esc(g.period) + ' ›</button></div>';
   return out;
@@ -914,6 +920,7 @@ function rowText(g, e, R) {
     }
   } else if (e.type === 'hit') t1 = who + ' · Hit';
   else if (e.type === 'to') t1 = who + ' · Giveaway';
+  else if (e.type === 'icing') t1 = (gTeam(g, e.t) || {}).short + ' · Icing';
   else if (e.type === 'pen') { t1 = (e.pid === 'TEAM' ? T.short + ' bench' : who) + ' · ' + e.min + ' min'; t2 = (e.inf || 'No infraction') ; }
   else if (e.type === 'goalie') { const p = e.gk ? playerOf(g, e.t, e.gk) : null; t1 = T.short + ' · ' + (p ? 'Goalie #' + p.num + ' in' : 'Goalie pulled'); }
   else if (e.type === 'fo') {
@@ -1032,6 +1039,7 @@ function fixSheetHTML(g) {
     body += '<span class="lbl">Minutes</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">' + [2, 4, 5, 10].map((m) => btns2(String(m), 'fixMin', m, e.min === m)).join('') + '</div>'
       + '<span class="lbl">Infraction</span><div class="row" style="flex-wrap:wrap;gap:5px">' + INFRACTIONS.map((n) => '<button class="inf' + (e.inf === n ? ' on' : '') + '" data-a="fixInf" data-v="' + n + '">' + n + '</button>').join('') + '</div>';
   }
+  if (e.type === 'icing') body += '<span class="lbl">Iced by</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + ['m', 'o'].map((s2) => btns2(esc(gTeam(g, s2).short), 'fixIceTeam', s2, e.t === s2)).join('') + '</div>';
   if (e.type === 'fo') body += '<span class="lbl">Won by</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + ['m', 'o'].map((s) => btns2(esc(gTeam(g, s).short), 'fixWin', s, e.win === s)).join('') + '</div><button class="opt" data-a="fixFO" style="height:44px">Change dot or centers</button>';
   const row = [];
   if (e.type === 'shot' || e.type === 'hit' || e.type === 'to' || e.type === 'pen') row.push('<button class="opt" data-a="fixPlayer">Change player</button>');
@@ -1090,7 +1098,8 @@ function foModalHTML(g) {
     lines += ft(X(7, 4), 39.5, 4, 6, 'background:#FFFFFF;border:2px solid #D62828');
   });
   const lab = (z) => { const t = z === A ? mT : oT; return '<span class="zlabel" style="' + (z === 'L' ? 'left:10%' : 'right:10%') + ';background:' + t.colors.pri + ';color:' + readable(t.colors.pri) + ';border:2px solid ' + t.colors.sec + '">' + (z === 'L' ? '◀ ' : '') + esc(t.short) + ' SHOOT' + (z === 'R' ? ' ▶' : '') + '</span>'; };
-  const dots = foDots().map(([k, y, x, yy]) => { const on = sel === k + ':' + y; return '<button class="fodot' + (on ? ' on' : '') + '" data-a="foDot" data-k="' + k + '" data-y="' + y + '" style="left:' + (x / 2) + '%;top:' + (yy / 0.85) + '%" aria-label="Faceoff dot"></button>'; }).join('');
+  const iceEnd = F.icing ? (F.icing === 'm' ? 'o' : 'm') : null;
+  const dots = foDots().map(([k, y, x, yy]) => { const on = sel === k + ':' + y; const ih = iceEnd && !on && screenToDot(g, k, y, F.period).end === iceEnd; return '<button class="fodot' + (on ? ' on' : '') + (ih ? ' icehint' : '') + '" data-a="foDot" data-k="' + k + '" data-y="' + y + '" style="left:' + (x / 2) + '%;top:' + (yy / 0.85) + '%" aria-label="Faceoff dot"></button>'; }).join('');
   const rink = '<div class="forink" style="width:100%"><div class="zone" style="border-radius:14% / 33%;cursor:default">' + lines + lab('L') + lab('R') + '</div>' + dots + '</div>';
   const pos = F.eid ? g.events.findIndex((e) => e.id === F.eid) : insertPos(g);
   const R = replay(g, pos < 0 ? undefined : pos);
@@ -1103,7 +1112,7 @@ function foModalHTML(g) {
     + (F.clock ? '<button class="opt" data-a="foNoTime" style="height:44px">' + (F.touched ? 'No time' : 'Skip time') + '</button>' : '')
     + '<span class="grow"></span>' + addBtn(rightSide) + '</div><div style="text-align:center;font-size:13px;color:#334155"><b>Strength:</b> ' + esc(strTxt) + '</div>';
   const kp = F.kp ? '<div style="width:260px;align-self:center">' + keypadHTML(F.clock, 'foKey', F.touched, F.period, g) + '</div>' : '';
-  const hint = !F.dot ? 'Tap the faceoff dot, then each team’s center, then the winner.' : !ready ? 'Pick both centers (or ? if you’re not sure), then tap the winner.' : 'Tap the winning team’s button.';
+  const hint = !F.dot ? (F.icing ? 'Icing by ' + gTeam(g, F.icing).short + ': tap one of the highlighted dots in their end.' : 'Tap the faceoff dot, then each team’s center, then the winner.') : !ready ? 'Pick both centers (or ? if you’re not sure), then tap the winner.' : 'Tap the winning team’s button.';
   return '<div class="overlay" role="dialog" aria-modal="true" aria-label="Faceoff"><div class="modal" style="width:min(1220px,100%);padding:14px 16px;display:flex;flex-direction:column;gap:10px">'
     + '<div class="row"><b class="num" style="font-size:26px">FACEOFF · ' + esc(F.period) + '</b><span class="small" style="color:#475569;margin-left:8px">' + esc(hint) + '</span><span class="grow"></span><button class="btn sm" data-a="foCancel" style="color:#0F172A;border-color:#CBD5E1">Cancel</button></div>'
     + '<div class="fo3">' + foColHTML(g, leftSide, F, ready) + '<div style="display:flex;flex-direction:column;gap:8px;min-width:0">' + rink + strip + kp + '</div>' + foColHTML(g, rightSide, F, ready) + '</div></div></div>';
@@ -1155,6 +1164,12 @@ function quickPickHTML(g) {
   };
   return '<div class="overlay hpover" role="dialog" aria-modal="true" aria-label="' + Q.title + '"><div class="hpwrap"><div class="row" style="color:#FFFFFF"><b class="num" style="font-size:28px;color:' + Q.color + '">' + Q.title + '</b><span style="font-size:15px;margin-left:8px">' + Q.prompt + '</span><span class="grow"></span><button class="btn sm" data-a="quickCancel" style="color:#FFFFFF;border-color:#FFFFFF">Cancel</button></div>'
     + '<div class="hpgrid">' + col(left) + col(right) + '</div></div></div>';
+}
+function icingPickHTML(g) {
+  const A = attackSide(g, 'm'); const left = A === 'L' ? 'm' : 'o', right = left === 'm' ? 'o' : 'm';
+  const b = (side) => { const T = gTeam(g, side); return '<button class="icepick" data-a="icingTeam" data-s="' + side + '" style="background:' + T.colors.pri + ';color:' + readable(T.colors.pri) + ';border-color:' + T.colors.sec + '">' + logoHTML(T, 72) + '<span>' + esc(T.short) + '</span><em>' + (side === left ? '◀ shoots left' : 'shoots right ▶') + '</em></button>'; };
+  return '<div class="overlay hpover" role="dialog" aria-modal="true" aria-label="Icing"><div class="hpwrap" style="max-width:900px"><div class="row" style="color:#FFFFFF"><b class="num" style="font-size:28px;color:#7DD3FC">ICING</b><span style="font-size:15px;margin-left:8px">Which team iced the puck?</span><span class="grow"></span><button class="btn sm" data-a="icingCancel" style="color:#FFFFFF;border-color:#FFFFFF">Cancel</button></div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">' + b(left) + b(right) + '</div><span style="color:#CBD5E1;font-size:13px;text-align:center">The faceoff screen opens next, with the two dots in that team’s end highlighted.</span></div></div>';
 }
 function pickerHTML(g) {
   const P = ui.g.picker; const T = gTeam(g, P.side);
@@ -1299,6 +1314,17 @@ const GA = {
     if (K === 'pen') { G.sheet = 'pen'; G.draft = newDraft(g, { t: side, pid, min: 2, inf: '' }); return render(); }
     logEvent(g, { type: K, t: side, pid, period: g.period });
     toast((K === 'hit' ? 'Hit: ' : 'Giveaway: ') + (pid === 'TEAM' ? gTeam(g, side).short + ' (unknown)' : evWho(g, { t: side, pid }))); render();
+  },
+  openIcing() { ui.g.pending = null; ui.g.mode = ''; ui.g.icing = true; render(); },
+  icingCancel() { ui.g.icing = false; render(); },
+  icingTeam(el) {
+    const g = curGame(); const side = el.dataset.s;
+    ui.g.icing = false;
+    logEvent(g, { type: 'icing', t: side, pid: 'TEAM', period: g.period });
+    GA.openFO();
+    ui.g.fo.dot = null; ui.g.fo.icing = side;
+    toast('Icing: ' + gTeam(g, side).short + '. Pick the faceoff dot in their end.');
+    render();
   },
   quickCancel() { ui.g.quick = null; render(); },
   cancelReassign() { ui.g.reassign = null; ui.g.relocate = null; render(); },
@@ -1459,6 +1485,7 @@ const GA = {
   },
   fixMin(el) { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; e.min = +el.dataset.v; save(); render(); },
   fixInf(el) { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; e.inf = el.dataset.v; save(); render(); },
+  fixIceTeam(el) { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; e.t = el.dataset.v; save(); render(); },
   fixWin(el) { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; e.win = el.dataset.v; save(); render(); },
   fixFO() { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; ui.g.fo = { eid: e.id, period: e.period, dot: e.dot, cm: e.cm || null, co: e.co || null, clock: atDigits(e.at), touched: false, keepAt: e.at }; ui.g.sheet = null; ui.g.fixBack = true; render(); },
   fixStr(el) { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; e.strOv = el.dataset.v === 'AUTO' ? '' : el.dataset.v; save(); render(); },
@@ -1823,7 +1850,7 @@ function reportDoc(g, upto, isFinal) {
     const row = (stat, key) => '<tr><td style="text-align:left;color:#334155;padding-left:10px">' + stat + '</td>' + cols.map((p) => cell(p, (S.team[s][key][p] || 0))).join('') + '<td style="font-weight:800">' + S.tot[s][key] + '</td></tr>';
     return '<div class="tblock" style="border-left:6px solid ' + col + '"><div class="band" style="background:' + col + ';color:' + readable(col) + '">' + logoHTML(T, 26) + '<b>' + esc(T.short) + '</b><span>' + esc(T.name) + '</span></div>'
       + '<table style="font-size:13px"><thead><tr class="h2r"><th style="text-align:left;padding-left:10px">Stat</th>' + cols.map(hdrC).join('') + '<th style="color:#0F172A">Total</th></tr></thead><tbody>'
-      + row('Goals', 'goals') + row('Shots on goal', 'sog') + row('Shot attempts', 'att') + (g.track.hits ? row('Hits', 'hits') : '') + (g.track.tos || S.tot.m.tos + S.tot.o.tos ? row('Giveaways', 'tos') : '') + (g.track.pens ? row('Penalty minutes', 'pim') : '') + (S.tot.m.fow + S.tot.o.fow ? foWonRow(s) + fopRow(s) : '')
+      + row('Goals', 'goals') + row('Shots on goal', 'sog') + row('Shot attempts', 'att') + (g.track.hits ? row('Hits', 'hits') : '') + (g.track.tos || S.tot.m.tos + S.tot.o.tos ? row('Giveaways', 'tos') : '') + (S.tot.m.ice + S.tot.o.ice ? row('Icings', 'ice') : '') + (g.track.pens ? row('Penalty minutes', 'pim') : '') + (S.tot.m.fow + S.tot.o.fow ? foWonRow(s) + fopRow(s) : '')
       + '</tbody></table></div>';
   };
   h += '<div class="sec" style="display:flex;flex-direction:column;gap:10px"><h3>Team totals by period</h3>' + tblock('m', m) + tblock('o', o) + '</div>';
@@ -1983,6 +2010,8 @@ function highlights(g, S, upto, isFinal) {
   out.push('Shots on goal ' + when + ': ' + nice(T.m) + ' ' + ms + ', ' + nice(T.o) + ' ' + os + '.');
   if (g.track.hits) out.push('Hits ' + when + ': ' + nice(T.m) + ' ' + (isFinal ? S.tot.m.hits : S.team.m.hits[upto] || 0) + ', ' + nice(T.o) + ' ' + (isFinal ? S.tot.o.hits : S.team.o.hits[upto] || 0) + '.');
   const tm = isFinal ? S.tot.m.tos : S.team.m.tos[upto] || 0, to2 = isFinal ? S.tot.o.tos : S.team.o.tos[upto] || 0;
+  const im = isFinal ? S.tot.m.ice : S.team.m.ice[upto] || 0, io = isFinal ? S.tot.o.ice : S.team.o.ice[upto] || 0;
+  if (im + io) out.push('Icings ' + when + ': ' + nice(T.m) + ' ' + im + ', ' + nice(T.o) + ' ' + io + '.');
   if (tm + to2) out.push('Giveaways ' + when + ': ' + nice(T.m) + ' ' + tm + ', ' + nice(T.o) + ' ' + to2 + '.');
   const fw = isFinal ? S.tot.m.fow : S.team.m.fow[upto] || 0, fl = isFinal ? S.tot.m.fol : S.team.m.fol[upto] || 0;
   if (fw + fl) out.push('Faceoffs ' + when + ': ' + nice(T.m) + ' won ' + fw + ' of ' + (fw + fl) + ' (' + Math.round(fw / (fw + fl) * 100) + '%).');
@@ -2243,7 +2272,7 @@ function seasonData(team, through) {
     const extra = S.goals.some((e) => isOT(e.period)) ? 'OT' : S.goals.some((e) => e.period === 'SO') ? 'SO' : '';
     return { g, side, opp, S, gf, ga, res: gf > ga ? 'W' : gf < ga ? 'L' : 'T', extra, week: g.date >= weekStart, oppTeam: gTeam(g, opp) };
   });
-  const blank = () => ({ gp: 0, w: 0, l: 0, t: 0, gf: 0, ga: 0, sogf: 0, soga: 0, attf: 0, hits: 0, tos: 0, pim: 0, ppg: 0, ppo: 0, oppg: 0, oppo: 0, fow: 0, fol: 0, sa: 0, sv: 0 });
+  const blank = () => ({ gp: 0, w: 0, l: 0, t: 0, gf: 0, ga: 0, sogf: 0, soga: 0, attf: 0, hits: 0, tos: 0, ice: 0, pim: 0, ppg: 0, ppo: 0, oppg: 0, oppo: 0, fow: 0, fol: 0, sa: 0, sv: 0 });
   const tot = { season: blank(), week: blank() };
   const players = {}; const goalies = {};
   const P = (pid) => (players[pid] = players[pid] || { season: { gp: 0, g: 0, a: 0, on: 0, att: 0, h: 0, to: 0, pim: 0, fow: 0, fol: 0, fz: { off: [0, 0], def: [0, 0], neu: [0, 0] } }, week: { gp: 0, g: 0, a: 0, on: 0, att: 0, h: 0, to: 0, pim: 0, fow: 0, fol: 0 } });
@@ -2254,7 +2283,7 @@ function seasonData(team, through) {
     const buckets = x.week ? [tot.season, tot.week] : [tot.season];
     buckets.forEach((B) => {
       B.gp++; B[x.res.toLowerCase()]++; B.gf += x.gf; B.ga += x.ga; B.sogf += S.tot[side].sog; B.soga += S.tot[opp].sog; B.attf += S.tot[side].att;
-      B.hits += S.tot[side].hits; B.tos += S.tot[side].tos || 0; B.pim += S.tot[side].pim; B.ppg += S.team[side].ppg; B.ppo += S.team[side].ppo; B.oppg += S.team[opp].ppg; B.oppo += S.team[opp].ppo;
+      B.hits += S.tot[side].hits; B.tos += S.tot[side].tos || 0; B.ice += S.tot[side].ice || 0; B.pim += S.tot[side].pim; B.ppg += S.team[side].ppg; B.ppo += S.team[side].ppo; B.oppg += S.team[opp].ppg; B.oppo += S.team[opp].ppo;
       B.fow += S.team[side].fo.w; B.fol += S.team[side].fo.l;
       Object.keys(S.goalies[side]).forEach((gid) => { const L = goalieLine(S, side, gid); if (L) { B.sa += L.sa; B.sv += L.sv; } });
     });
@@ -2304,7 +2333,7 @@ function seasonDoc(D) {
     + trow('Power play', W.ppg + '/' + W.ppo + ' (' + pctTxt(W.ppg, W.ppo) + ')', S.ppg + '/' + S.ppo + ' (' + pctTxt(S.ppg, S.ppo) + ')', null)
     + trow('Penalty kill', (W.oppo - W.oppg) + '/' + W.oppo + ' (' + pctTxt(W.oppo - W.oppg, W.oppo) + ')', (S.oppo - S.oppg) + '/' + S.oppo + ' (' + pctTxt(S.oppo - S.oppg, S.oppo) + ')', null)
     + (S.fow + S.fol ? trow('Faceoffs won', W.fow + ' of ' + (W.fow + W.fol) + ' (' + pctTxt(W.fow, W.fow + W.fol) + ')', S.fow + ' of ' + (S.fow + S.fol) + ' (' + pctTxt(S.fow, S.fow + S.fol) + ')', null) : '')
-    + trow('Hits', W.hits, S.hits, per(S.hits)) + trow('Giveaways', W.tos, S.tos, per(S.tos)) + trow('Penalty minutes', W.pim, S.pim, per(S.pim))
+    + trow('Hits', W.hits, S.hits, per(S.hits)) + trow('Giveaways', W.tos, S.tos, per(S.tos)) + (S.ice ? trow('Icings', W.ice, S.ice, per(S.ice)) : '') + trow('Penalty minutes', W.pim, S.pim, per(S.pim))
     + '</tbody></table><span style="font-size:11px;color:#475569">Percentages are calculated from season totals, not averaged game by game.</span></div>';
   // skaters
   const rows = sortedPlayers(T).filter((p) => p.pos !== 'G' && D.players[p.id]).map((p) => {
@@ -2657,6 +2686,7 @@ function renderLayer() {
   if (ui.end && ui.view === 'game') h += endSheetHTML();
   if (ui.view === 'game' && ui.g && ui.g.fo && !ui.g.foHold && !ui.g.picker) { const fg = curGame(); if (fg) h += foModalHTML(fg); }
   if (ui.view === 'game' && ui.g && ui.g.picker) { const fg = curGame(); if (fg) h += pickerHTML(fg); }
+  if (ui.view === 'game' && ui.g && ui.g.icing) { const fg = curGame(); if (fg) h += icingPickHTML(fg); }
   if (ui.view === 'game' && ui.g && ui.g.quick) { const fg = curGame(); if (fg) h += quickPickHTML(fg); }
   if (ui.busy) h += '<div class="busy" role="status">' + esc(ui.busy) + '</div>';
   if (ui.toast) h += '<div class="toast" role="status">' + esc(ui.toast) + '</div>';
