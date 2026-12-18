@@ -329,7 +329,7 @@ select.in{padding:0 8px}
 .rinkrow .zonewrap.L{justify-self:end}
 .rinkrow .zonewrap.R{justify-self:start}
 .gfoot{height:158px;flex-shrink:0;display:grid;grid-template-columns:330px minmax(0,1fr) 190px;gap:12px;padding:0 14px 10px}
-.gfoot.v{grid-template-columns:104px 290px minmax(0,1fr) 180px}
+.gfoot.v{grid-template-columns:100px 270px minmax(0,1fr) 170px 100px}
 .micbtn{position:relative;z-index:64;border-radius:16px;border:3px solid #0EA5E9;background:#0C4A6E;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:12px;touch-action:none;user-select:none;-webkit-user-select:none}
 .micbtn.on{background:#DC2626;border-color:#FCA5A5;animation:micp 1s ease-in-out infinite}
 @keyframes micp{50%{box-shadow:0 0 0 10px rgba(220,38,38,.25)}}
@@ -1007,7 +1007,7 @@ function renderGame() {
   const mic = voiceOn() ? '<button class="micbtn' + (VOICE.on ? ' on' : '') + '" aria-label="Hold to talk"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>' + (VOICE.on ? 'Listening' : 'Hold to talk') + '</span></button>' : '';
   const foot = '<footer class="gfoot' + (voiceOn() ? ' v' : '') + '">' + mic + '<div class="gstat">' + statusHTML(g, R) + '</div>'
     + '<div class="grecent"><div class="top"><span>LATEST · TAP TO EDIT</span><button data-a="openSheet" data-s="plays">All plays (' + g.events.length + ') ›</button></div>' + recent + '</div>'
-    + '<div class="gfin"><button data-a="undo" style="border:2px solid #D97706;background:transparent;color:var(--gundo)">Undo</button><button data-a="openEnd" style="border:0;background:var(--gink);color:var(--gbg)">End ' + esc(g.period) + ' ›</button></div></footer>';
+    + '<div class="gfin"><button data-a="undo" style="border:2px solid #D97706;background:transparent;color:var(--gundo)">Undo</button><button data-a="openEnd" style="border:0;background:var(--gink);color:var(--gbg)">End ' + esc(g.period) + ' ›</button></div>' + mic + '</footer>';
   return '<div class="game' + (ui.light ? ' light' : '') + '" style="--mode:' + modeColor + '">'
     + '<header class="ghead">' + head('m') + '<div class="prow">' + pills + '</div>' + head('o') + '</header>'
     + band + '<main class="rinkrow">' + zones + '</main>' + foot
