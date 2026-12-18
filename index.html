@@ -338,6 +338,10 @@ select.in{padding:0 8px}
 .vbubble div{display:flex;flex-direction:column;gap:2px}.vbubble b{font-size:14px}.vbubble span{font-size:15px;color:#E2E8F0}
 .vhelp{display:flex;flex-direction:column;gap:6px;font-size:14px;background:#F1F5F9;border-radius:12px;padding:12px 14px}
 .vhelp div{display:grid;grid-template-columns:120px 1fr;gap:10px}.vhelp div span{font-weight:800}
+.zone .spotask{position:absolute;inset:0;border:5px solid #FBBF24;border-radius:inherit;display:flex!important;align-items:flex-end;justify-content:center;padding-bottom:16px;pointer-events:none;animation:spotp 1.2s ease-in-out infinite;z-index:4}
+.zone .spotask b{background:#FBBF24;color:#1C1404;font-size:15px;font-weight:800;border-radius:8px;padding:6px 12px}
+.zone .spotdim{position:absolute;inset:0;background:rgba(15,23,42,.35);pointer-events:none;z-index:4}
+@keyframes spotp{50%{border-color:#F59E0B;box-shadow:inset 0 0 0 6px rgba(251,191,36,.35)}}
 .gstat{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}
 .gstat .idle{border-radius:12px;padding:10px 12px;background:var(--gp1);border:1.5px solid var(--gbd);font-size:13px;line-height:1.35;color:var(--gmut)}
 .gstat .idle b{color:var(--gink)}
@@ -925,6 +929,7 @@ function lastClock(g, pos, period) {
 function clockValid(g, digits, period) { if (!digits) return false; const s = clockSecs(digits); const p = digits.padStart(3, '0'); return parseInt(p.slice(-2), 10) < 60 && s <= periodLenSec(g, period); }
 function logEvent(g, ev) {
   ev.id = ev.id || uid(); ev.ts = Date.now();
+  if (ui.g) ui.g.spotFor = null;
   const pos = insertPos(g);
   g.events.splice(pos, 0, ev);
   if (ui.g.insertAfter) ui.g.insertAfter = ev.id;
@@ -982,7 +987,7 @@ function renderGame() {
         pop = '<div class="pop" style="width:' + PW + 'px;left:' + pl + 'px;top:' + pt + 'px"><div class="row" style="justify-content:space-between"><b style="font-size:13px">' + (p ? '#' + esc(p.num) + ' ' + esc((p.last || '').toUpperCase()) : esc(gTeam(g, pend.t).short) + ' (unknown)') + '</b><button data-a="cancelPending" aria-label="Cancel shot" style="width:36px;height:36px;border:0;border-radius:8px;background:#E2E8F0;font-weight:800">✕</button></div><div style="display:flex;flex-direction:column;gap:6px">' + rb + '</div></div>';
       }
     }
-    return '<div class="zonewrap ' + zone + '"><button class="zone ' + zone + (pend && pend.zone === zone ? ' pend' : '') + '" data-a="zone" data-z="' + zone + '" aria-label="' + esc(T.name) + ' attacking zone: tap where the shot came from">' + rinkLines(zone) + label + netBadge(g, zone, R) + shots + pendMk + '</button>' + pop + '</div>';
+    return '<div class="zonewrap ' + zone + '"><button class="zone ' + zone + (pend && pend.zone === zone ? ' pend' : '') + '" data-a="zone" data-z="' + zone + '" aria-label="' + esc(T.name) + ' attacking zone: tap where the shot came from">' + rinkLines(zone) + label + netBadge(g, zone, R) + shots + pendMk + spotAsk(g, zone) + '</button>' + pop + '</div>';
   }).join('');
 
   const modeColor = goal ? '#22C55E' : G.wheel ? '#38BDF8' : (reassign || G.relocate) ? '#A78BFA' : G.insertAfter ? '#FBBF24' : 'transparent';
@@ -1011,6 +1016,13 @@ function renderGame() {
     + '</div>';
 }
 
+function spotAsk(g, zone) {
+  const id = ui.g.spotFor; if (!id) return '';
+  const e = g.events.find((x) => x.id === id); if (!e) return '';
+  if (zoneTeam(g, zone) !== e.t) return '<span class="spotdim"></span>';
+  const p = e.pid !== 'TEAM' ? playerOf(g, e.t, e.pid) : null;
+  return '<span class="spotask"><b>TAP WHERE ' + (p ? '#' + esc(p.num) + '’S' : 'THE') + ' ' + (e.result === 'Goal' ? 'GOAL' : 'SHOT') + ' CAME FROM</b></span>';
+}
 function netBadge(g, zone, R) {
   const def = zoneTeam(g, zone) === 'm' ? 'o' : 'm';
   const x = (zone === 'L' ? 40 : ZW - 40) / ZW * 100, y = 170 / ZH * 100;
@@ -1038,6 +1050,7 @@ function statusHTML(g, R) {
   let out = strengthBanner(g, R);
   const hint = (b, f, t, x, extra) => '<div class="hint" style="background:' + b + ';color:' + f + '"><span><b>' + esc(t) + ' · </b>' + esc(x) + '</span>' + (extra || '') + '</div>';
   if (G.reassign) out += hint('#A78BFA', '#1E1038', 'Fix player', 'Pick the correct player.', '<button data-a="cancelReassign" class="hintbtn">Cancel</button>');
+  if (G.spotFor) out += hint('#FBBF24', '#1C1404', 'Shot spot', 'Tap where it came from. The shot is already counted.', '<button data-a="spotSkip" class="hintbtn">Skip</button>');
   else if (G.relocate) out += hint('#A78BFA', '#1E1038', 'Move shot', 'Tap the new spot in that team’s zone.', '<button data-a="cancelReassign" class="hintbtn">Cancel</button>');
   if (G.hint) out += hint('#FEF3C7', '#78350F', 'Note', G.hint);
   if ((g.closed || []).indexOf(g.period) >= 0) out += hint('#FEF3C7', '#78350F', g.period + ' was already ended', 'new entries are going into ' + g.period + '.');
@@ -1647,6 +1660,12 @@ const GA = {
     const fx = Math.min(Math.max((evt.clientX - r.left) / r.width, 0.02), 0.98);
     const fy = Math.min(Math.max((evt.clientY - r.top) / r.height, 0.03), 0.97);
     const zone = el.dataset.z;
+    if (G.spotFor) {
+      const e = g.events.find((x) => x.id === G.spotFor);
+      if (!e) { G.spotFor = null; }
+      else if (zoneTeam(g, zone) === e.t) { e.d = zone === 'L' ? fx : 1 - fx; e.lr = zone === 'L' ? 1 - fy : fy; save(); G.spotFor = null; G.flash = e.t + e.pid; buzz(25); toast('Spot saved.'); return render(); }
+      else { toast('That’s the other end. Tap the ' + gTeam(g, e.t).short + ' end, or Skip.'); return; }
+    }
     if (G.relocate) {
       const e = g.events.find((x) => x.id === G.relocate);
       if (e && zoneTeam(g, zone) === e.t) { e.d = zone === 'L' ? fx : 1 - fx; e.lr = zone === 'L' ? 1 - fy : fy; save(); G.relocate = null; G.sheet = 'fix'; G.fixId = e.id; toast('Shot moved.'); }
@@ -1791,6 +1810,7 @@ const GA = {
     render();
   },
   quickCancel() { if (ui.g.quick === 'fix') ui.g.reassign = null; ui.g.quick = null; render(); },
+  spotSkip() { ui.g.spotFor = null; render(); },
   cancelReassign() { ui.g.reassign = null; ui.g.relocate = null; render(); },
   endPen(el) {
     const g = curGame(); const pos = insertPos(g);
@@ -1845,7 +1865,7 @@ const GA = {
       const e = g.events.find((x) => x.id === D.eid); Object.assign(e, fields); save();
       ui.g.sheet = 'fix'; ui.g.fixId = e.id; ui.g.draft = null; toast('Goal updated.'); return render();
     }
-    const go = () => { const ev = logEvent(g, Object.assign({ type: 'shot', d: D.d, lr: D.lr }, fields)); ui.g.sheet = null; ui.g.draft = null; ui.g.flash = D.t + D.pid; autoFO(g, 'goal', D.t, at); const why = pmBlocked(g, ev); if (!why) openPM(g, ev); toast('Goal saved.' + (why && g.track.pm ? ' ' + why : '')); render(); };
+    const go = () => { const ev = logEvent(g, Object.assign({ type: 'shot', d: D.d, lr: D.lr }, fields)); if (D.askSpot && ev.d == null) ui.g.spotFor = ev.id; ui.g.sheet = null; ui.g.draft = null; ui.g.flash = D.t + D.pid; autoFO(g, 'goal', D.t, at); const why = pmBlocked(g, ev); if (!why) openPM(g, ev); toast('Goal saved.' + (why && g.track.pm ? ' ' + why : '')); render(); };
     timedCheck(g, D.period, at, insertPos(g), go);
   },
   ppPick(el) {
@@ -2148,8 +2168,10 @@ function voiceDo(g, R) {
     G.wheel = null;
     G.pending = { zone: spot ? spot.zone : null, t: R.side, d: spot ? spot.d : null, lr: spot ? spot.lr : null, result: R.result, pid: R.pid };
     GA.logPendingShot(R.side, R.pid);
-    if (R.result === 'Goal') { if (R.a1 && G.draft) { G.draft.a1 = R.a1; G.draft.a2 = R.a2 || 'NONE'; G.draft.focus = null; } render(); say('Goal, ' + who(R.side, R.pid).replace(/#/g, 'number ') + '. Enter the time and save.'); return; }
-    done((R.result === 'On net' ? 'Shot on net, ' : R.result === 'Missed' ? 'Missed shot, ' : 'Blocked shot, ') + who(R.side, R.pid) + (spot ? '' : ' (no spot)'));
+    const ask = !spot && db.settings.askSpot !== false;
+    if (R.result === 'Goal') { if (G.draft) { if (R.a1) { G.draft.a1 = R.a1; G.draft.a2 = R.a2 || 'NONE'; G.draft.focus = null; } G.draft.askSpot = ask; } render(); say('Goal, ' + who(R.side, R.pid).replace(/#/g, 'number ') + '. Enter the time and save.'); return; }
+    if (ask && ui.lastLog) G.spotFor = ui.lastLog.id;
+    done((R.result === 'On net' ? 'Shot on net, ' : R.result === 'Missed' ? 'Missed shot, ' : 'Blocked shot, ') + who(R.side, R.pid) + (ask ? '. Tap the spot' : spot ? '' : ' (no spot)'));
   }
 }
 function voiceBubbleHTML() {
@@ -2412,9 +2434,10 @@ function renderSettings() {
     + '<span class="small muted">' + db.teams.length + ' schools · ' + db.games.length + ' games · ' + Math.round(bytes / 1024) + ' KB used' + (db.settings.lastBackup ? ' · last backup ' + new Date(db.settings.lastBackup).toLocaleDateString() : ' · no backup saved yet') + '</span></div>'
     + '<div class="panel" style="display:flex;flex-direction:column;gap:12px"><h2>Voice entry</h2><p class="small muted" style="margin:0">A Hold to talk button on the game screen. Hold it, say the play, let go. Tapping still works exactly the same. Needs Chrome on the tablet and usually an internet connection (your hotspot).</p>'
     + '<div class="row" style="flex-wrap:wrap;gap:16px"><div class="f">Voice button<div class="seg">' + [[true, 'On'], [false, 'Off']].map(([v, l]) => '<button class="' + (voiceOn() === v ? 'on' : '') + '" data-a="setVoice" data-k="voice" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>'
+    + '<div class="f">After a spoken shot, ask me to tap the spot<div class="seg">' + [[true, 'On'], [false, 'Off']].map(([v, l]) => '<button class="' + ((db.settings.askSpot !== false) === v ? 'on' : '') + '" data-a="setVoice" data-k="askSpot" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>'
     + '<div class="f">Read each entry back out loud<div class="seg">' + [[true, 'On'], [false, 'Off']].map(([v, l]) => '<button class="' + ((db.settings.readback !== false) === v ? 'on' : '') + '" data-a="setVoice" data-k="readback" data-v="' + v + '">' + l + '</button>').join('') + '</div></div></div>'
     + '<div class="vhelp"><b>What to say</b>' + [['Shot', '“shot on net 17” · “missed 12” · “blocked Eagles 4”'], ['Goal', '“goal Badgers 17 assist 9 and 4” · “goal 12 unassisted”'], ['Hit / giveaway', '“hit Eagles 18” · “giveaway Badgers 6” · “giveaway Eagles” (not sure who)'], ['Penalty', '“penalty Badgers 21 tripping” · “Eagles 2 roughing” · “bench minor Eagles”'], ['Whistles', '“icing Eagles” · “offside Badgers” · “goalie cover Badgers” · “faceoff Eagles” (who won)'], ['Fix', '“undo”']].map(([a, b]) => '<div><span>' + a + '</span>' + b + '</div>').join('')
-    + '<p class="small muted" style="margin:6px 0 0">Tap the ice first and the shot keeps its spot; you can also just say the number with the wheel open. Leave out the team when the number is only on one team. Use team names (“Eagles”, “Badgers”, or “us” / “them”), not jersey colors.</p></div></div>'
+    + '<p class="small muted" style="margin:6px 0 0">For the shot map: tap the ice first and then talk, or talk first and tap the spot when it asks (the shot is already counted, so Skip is fine). With the wheel open you can also just say the number. Leave out the team when the number is only on one team. Use team names (“Eagles”, “Badgers”, or “us” / “them”), not jersey colors.</p></div></div>'
     + '<div class="panel" style="display:flex;flex-direction:column;gap:12px"><h2>Start over</h2><div class="row" style="flex-wrap:wrap"><button class="btn ghost" data-a="loadSample">Load sample data</button><button class="btn danger" data-a="resetAll">Erase everything</button></div><span class="small muted">Loading sample data adds sample teams and a game next to your own. Erase removes all teams, games, and reports from this tablet.</span></div>'
     + '</div>';
 }
