@@ -257,6 +257,20 @@ select.in{padding:0 8px}
 .fonum.unk{background:#F1F5F9!important;color:#475569!important}
 .fonum.on{outline:3px solid #F59E0B;outline-offset:1px}
 .need{font-size:11px;font-weight:800;color:#B45309;background:#FEF3C7;border-radius:5px;padding:1px 6px}
+.fopick{min-height:64px;border-radius:12px;border:2.5px solid #94A3B8;background:#FFFFFF;color:#0F172A;font-family:var(--num);font-weight:800;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:4px 6px}
+.fopick.unk.on{background:#FEF3C7;color:#78350F;border:3px solid #F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.3)}
+.fopick.sel{border-style:dashed;color:#1D4ED8;border-color:#1D4ED8}
+.fopick.sel.on{border:3px solid #16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.3)}
+.fopick .n{font-size:30px}
+.fopick .l{font-family:var(--sans);font-size:11.5px;font-weight:800;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fopick .ch{font-family:var(--sans);font-size:10.5px;font-weight:700;opacity:.75;text-decoration:underline}
+.fopick .sm{font-family:var(--sans);font-size:11px;font-weight:700;opacity:.8;margin-top:2px}
+.wcenter{display:flex!important;flex-direction:column;align-items:center;gap:8px;width:230px}
+.wcenter .wunk{width:200px;height:56px;border-radius:12px;border:3px solid #FFFFFF;background:#475569;color:#FFFFFF;font-family:var(--num);font-weight:800;font-size:22px}
+.wcenter .wunk.on{background:#FEF3C7;color:#78350F;border-color:#F59E0B}
+.wcenter .wusual{height:38px;border-radius:10px;border:2px solid #CBD5E1;background:transparent;color:#FFFFFF;font-weight:800;font-size:13px;padding:0 12px}
+.wcenter .wusual.on{background:#16A34A;border-color:#16A34A}
+.wn.usual{border:2.5px dashed #FBBF24}
 .fowin{height:64px;flex-shrink:0;border-radius:12px;border:3px solid;font-family:var(--num);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;gap:8px}
 .opt:disabled,button:disabled{cursor:default}
 .bigbtn{height:46px;border-radius:12px;font-family:var(--num);font-weight:800;font-size:18px;letter-spacing:0;padding:0 2px;border:3px solid transparent;flex-shrink:0;min-width:0}
@@ -315,6 +329,15 @@ select.in{padding:0 8px}
 .rinkrow .zonewrap.L{justify-self:end}
 .rinkrow .zonewrap.R{justify-self:start}
 .gfoot{height:158px;flex-shrink:0;display:grid;grid-template-columns:330px minmax(0,1fr) 190px;gap:12px;padding:0 14px 10px}
+.gfoot.v{grid-template-columns:104px 290px minmax(0,1fr) 180px}
+.micbtn{position:relative;z-index:64;border-radius:16px;border:3px solid #0EA5E9;background:#0C4A6E;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.micbtn.on{background:#DC2626;border-color:#FCA5A5;animation:micp 1s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 10px rgba(220,38,38,.25)}}
+.vbubble{position:fixed;left:130px;bottom:178px;z-index:95;display:flex;gap:12px;align-items:center;max-width:560px;background:#0F172A;color:#FFFFFF;border:2px solid #DC2626;border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.vbubble .dot{width:14px;height:14px;border-radius:50%;background:#DC2626;flex-shrink:0;animation:micp 1s infinite}
+.vbubble div{display:flex;flex-direction:column;gap:2px}.vbubble b{font-size:14px}.vbubble span{font-size:15px;color:#E2E8F0}
+.vhelp{display:flex;flex-direction:column;gap:6px;font-size:14px;background:#F1F5F9;border-radius:12px;padding:12px 14px}
+.vhelp div{display:grid;grid-template-columns:120px 1fr;gap:10px}.vhelp div span{font-weight:800}
 .gstat{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}
 .gstat .idle{border-radius:12px;padding:10px 12px;background:var(--gp1);border:1.5px solid var(--gbd);font-size:13px;line-height:1.35;color:var(--gmut)}
 .gstat .idle b{color:var(--gink)}
@@ -340,6 +363,28 @@ select.in{padding:0 8px}
 .wn.cold{opacity:.5;border:2.5px dashed #FFFFFF}
 .wn.logo{background:#FFFFFF!important}
 .wn.add{background:transparent!important;border:2.5px dashed #FFFFFF;color:#FFFFFF!important}
+.wdisc.light{background:rgba(226,232,240,.96);border:3px solid #FFFFFF}
+.wn.rout{background:rgba(255,255,255,.45);border:2.5px dotted;box-shadow:none;opacity:.8}
+.wn.rout.on{opacity:1;background:#FFFFFF;border-style:solid}
+html,button{touch-action:manipulation}
+.wheel button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.wsel{font-size:11.5px;font-weight:800;color:#FBBF24;white-space:nowrap}
+.wn.rin{border:3px solid #FFFFFF;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.45)}
+.infbig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.infbig button{height:54px;border-radius:10px;border:2px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-weight:800;font-size:15px}
+.infbig button.on{background:#E11D48;border-color:#E11D48;color:#FFFFFF}
+.pmbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:63;display:flex;align-items:center;gap:12px;background:#0F172A;color:#FFFFFF;border:2px solid #FFFFFF;border-radius:14px;padding:8px 10px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.45);white-space:nowrap}
+.pmbar b{font-family:var(--num);font-size:20px}
+.pmbar span{font-size:13px;color:#CBD5E1}
+.pmbar button{height:48px;border-radius:10px;border:2px solid #FFFFFF;background:transparent;color:#FFFFFF;font-weight:800;font-size:15px;padding:0 18px}
+.pmbar button.go{background:#16A34A;border-color:#16A34A}
+.wact3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:216px}
+.wact3 button{height:44px;border-radius:10px;border:3px solid transparent;font-weight:800;font-size:12.5px;padding:0 2px}
+.wact3 button.on{border-color:#FBBF24;box-shadow:0 0 0 3px rgba(251,191,36,.45)}
+.wmid{display:flex!important;flex-direction:column;align-items:center;gap:4px;color:#FFFFFF;font-family:var(--num);font-weight:800;font-size:20px;text-align:center;width:200px}
+.wmid em{font-family:var(--sans);font-style:normal;font-size:11.5px;font-weight:600;color:#CBD5E1}
+.wempty{font-size:10.5px;font-weight:700;color:#94A3B8;white-space:nowrap}
+.wtag.big{font-size:13px;padding:4px 10px}
 .wact{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:216px}
 .wact button{height:50px;border-radius:12px;border:3px solid transparent;font-weight:800;font-size:15px;padding:0 4px}
 .wact button.on{border-color:#FBBF24;box-shadow:0 0 0 3px rgba(251,191,36,.45)}
@@ -404,6 +449,44 @@ select.in{padding:0 8px}
 .rep .band span{opacity:.88;font-size:12px}
 .rep .tblock{display:flex;flex-direction:column;gap:4px;padding-left:8px;margin-bottom:6px}
 .rep .grp{border-left:1px solid #E2E8F0}
+.rep .glance{display:flex;flex-direction:column;gap:5px;padding:2px 0 4px}
+.rep .glh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:13px;font-weight:800;color:#0F172A}
+.rep .glh span{display:flex;align-items:center;gap:6px}.rep .glh span:last-child{justify-content:flex-end}
+.rep .gl{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:10px}
+.rep .gl>b{font-size:20px;line-height:1;text-align:center}
+.rep .gl>b.pc2{font-size:16px}
+.rep .gl div{display:flex;flex-direction:column;gap:3px}
+.rep .gl div span{font-size:12px;font-weight:700;color:#334155;text-align:center}
+.rep .gl i{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;background:#FFFFFF}
+.rep .gl em{display:block;height:100%}
+.rep .glq{display:flex!important;justify-content:center;flex-wrap:wrap;gap:4px 18px;font-size:12px!important;font-weight:600!important;color:#64748B!important;font-variant-numeric:tabular-nums;margin-top:2px}
+.rep .glq b{font-size:11px;font-weight:800;margin-right:2px}
+.rep .glq .w{font-weight:800}
+.rep .glq span span{font-weight:600}
+.rep .glq .old{opacity:.55}
+.rep .glb{display:flex;flex-direction:column;gap:1px;padding-bottom:4px;border-bottom:1px solid #EEF2F6}
+.rep .gl>b small{display:block;font-family:var(--sans);font-size:10.5px;font-weight:700;color:#64748B;margin-top:2px}
+.rep .glp{display:grid;grid-template-columns:64px 30px minmax(0,1fr) 64px;align-items:center;gap:0 12px;font-size:12px;font-variant-numeric:tabular-nums;color:#334155}
+.rep .glp .pv{text-align:center;font-weight:700}.rep .glp .pv span{color:#64748B;font-weight:600;font-size:11px}
+.rep .glp .pl{font-size:11px;font-weight:800;text-align:right}
+.rep .glp i{display:flex;overflow:hidden;gap:2px;border-radius:3px;margin-right:42px}
+.rep .glp i em{display:block;height:100%}
+.rep .glp.old{opacity:.5}
+.rep .keyp{background:#F1F5F9;border-radius:12px;padding:12px 16px}
+.rep .keyp ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4;color:#0F172A}
+.rep .bp{font-size:13px}.rep .bp .tg{font-size:12.5px;font-weight:800;padding-bottom:4px}
+.rep .bp .tt{font-weight:800;border-right:1px solid #E2E8F0}
+.rep .ptab2{font-size:13px}
+.rep .ptab2 td,.rep .ptab2 th{padding:5px 4px}
+.rep .ptab2 tbody tr:nth-child(even){background:#F8FAFC}
+.rep .ptab2 .nm{text-align:left;white-space:nowrap}
+.rep .ptab2 .nm .num{display:inline-block;min-width:34px;font-size:16px;padding-left:6px;margin-right:4px}
+.rep .ptab2 .nm em{font-style:normal;font-size:11px;color:#64748B}
+.rep .ptab2 .z{color:#CBD5E1}
+.rep .ptab2 .hi{background:#FEF08A;border-radius:4px;padding:0 5px}
+.rep .ptab2 tr.tot{border-top:2px solid #0F172A;font-weight:800;background:#FFFFFF}
+.rep .idle{font-size:12px;color:#475569}
+.rep .foot{font-size:11px;color:#64748B}
 .rep .ptab td,.rep .ptab th{padding:4px 3px}
 </style>
 </head>
@@ -419,6 +502,12 @@ const KEY = 'rinkside.v1';
 const PC = { P1: '#56B4E9', P2: '#E69F00', P3: '#CC79A7', OT: '#009E73', OT1: '#009E73', OT2: '#D55E00', OT3: '#0072B2', OT4: '#B8A600', OT5: '#8B5CF6', OT6: '#009E73', OT7: '#D55E00', OT8: '#0072B2', OT9: '#B8A600', SO: '#94A3B8', H1: '#56B4E9', H2: '#E69F00' };
 const PD = { P1: '#1F6E9C', P2: '#9A6200', P3: '#9C4F7E', OT: '#006B4F', OT1: '#006B4F', OT2: '#9A3F00', OT3: '#00507D', OT4: '#6B6100', OT5: '#5B21B6', OT6: '#006B4F', OT7: '#9A3F00', OT8: '#00507D', OT9: '#6B6100', SO: '#475569', H1: '#1F6E9C', H2: '#9A6200' };
 const RESULTS = [['On net', '#38BDF8', '#0B2533'], ['Missed', '#E2E8F0', '#0F172A'], ['Blocked', '#94A3B8', '#0F172A'], ['Goal', '#22C55E', '#052E16']];
+function topInfractions() {
+  const c = {}; db.games.forEach((x) => x.events.forEach((e) => { if (e.type === 'pen' && e.inf && e.inf !== 'Other') c[e.inf] = (c[e.inf] || 0) + 1; }));
+  const base = ['Tripping', 'Hooking', 'Slashing', 'Roughing', 'Interference', 'Holding'];
+  const ranked = Object.keys(c).sort((a, b) => c[b] - c[a]);
+  return ranked.concat(base.filter((n) => ranked.indexOf(n) < 0)).slice(0, 6);
+}
 const INFRACTIONS = ['Tripping', 'Hooking', 'Slashing', 'Holding', 'Roughing', 'Interference', 'Cross-check', 'High stick', 'Boarding', 'Too many men', 'Unsportsmanlike', 'Other'];
 const POSITIONS = ['F', 'D', 'G', 'C', 'LW', 'RW'];
 const GRADES = ['', '7', '8', '9', '10', '11', '12'];
@@ -498,7 +587,7 @@ function newGame(myTeamId) {
   const g = {
     id: uid(), myTeamId, oppTeamId: null, home: true, date: today(), time: '', rink: '',
     format: '3P', periodLen: 17, otLen: 8, otCount: 1, so: false, firstNet: 'R',
-    track: { hits: true, tos: true, pens: true, assists: true, goalies: true }, view: { chips: 'play', fo: 'play', usual: false },
+    track: { hits: true, tos: true, pens: true, assists: true, goalies: true, pm: true }, view: { chips: 'play', fo: 'play', usual: false },
     dressed: {}, goalies: { m: null, o: null },
     period: null, flip: false, events: [], sent: {}, status: 'upcoming', created: Date.now(), mig: 2, notes: ''
   };
@@ -660,7 +749,7 @@ function computeStats(g, upto) {
   periods.forEach((p) => ['m', 'o'].forEach((t) => { const T = S.team[t]; T.goals[p] = 0; T.sog[p] = 0; T.hits[p] = 0; T.tos[p] = 0; T.ice[p] = 0; T.off[p] = 0; T.cov[p] = 0; T.pim[p] = 0; T.att[p] = 0; T.fow[p] = 0; T.fol[p] = 0; }));
   const pl = (t, pid) => {
     const P = S.players[t];
-    if (!P[pid]) { P[pid] = { s: {}, h: {}, to: 0, on: 0, miss: 0, blk: 0, g: 0, a: 0, pim: 0, fow: 0, fol: 0, fz: { off: { w: 0, l: 0 }, def: { w: 0, l: 0 }, neu: { w: 0, l: 0 } } }; periods.forEach((p) => { P[pid].s[p] = 0; P[pid].h[p] = 0; }); }
+    if (!P[pid]) { P[pid] = { s: {}, h: {}, to: 0, on: 0, miss: 0, blk: 0, g: 0, a: 0, pm: 0, pim: 0, fow: 0, fol: 0, fz: { off: { w: 0, l: 0 }, def: { w: 0, l: 0 }, neu: { w: 0, l: 0 } } }; periods.forEach((p) => { P[pid].s[p] = 0; P[pid].h[p] = 0; }); }
     return P[pid];
   };
   const gk = (t, id) => {
@@ -719,6 +808,7 @@ function computeStats(g, upto) {
         if (tg.en) T.eng++;
         if (isAssist(e.a1)) pl(e.t, e.a1).a++;
         if (isAssist(e.a2)) pl(e.t, e.a2).a++;
+        if (e.pm && st !== 'PP' && e.period !== 'SO') { S.pmOn = true; ['m', 'o'].forEach((s2) => (e.pm[s2] || []).forEach((id) => { pl(s2, id).pm += s2 === e.t ? 1 : -1; })); }
         S.goals.push(Object.assign({}, e, { str: st, en: !!tg.en }));
       }
     }
@@ -737,6 +827,7 @@ function computeStats(g, upto) {
 function migrateGame(g) {
   otCountOf(g);
   if (g.track && g.track.tos === undefined) g.track.tos = true;
+  if (g.track && g.track.pm === undefined) g.track.pm = true;
   if (g.mig >= 2) return;
   g.events.forEach((e) => {
     if (e.type === 'shot' && e.result === 'Goal') {
@@ -838,9 +929,10 @@ function logEvent(g, ev) {
   g.events.splice(pos, 0, ev);
   if (ui.g.insertAfter) ui.g.insertAfter = ev.id;
   if (g.status === 'upcoming') g.status = 'live';
-  save();
+  save(); buzz(); ui.lastLog = { id: ev.id, at: Date.now() };
   return ev;
 }
+function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 40); } catch (e) { /* not supported */ } }
 function penLine(g, R, p) {
   const ex = p.exp != null ? fmtElapsed(g, R.base, p.exp) : null;
   const who = p.pid === 'TEAM' ? nice(gTeam(g, p.t)) + ' bench' : evWho(g, { t: p.t, pid: p.pid });
@@ -907,7 +999,8 @@ function renderGame() {
     + '<button data-a="flipIce">FLIP ICE</button></nav>';
   const sheet = gameSheetHTML(g, R);
   const recent = g.events.length ? rundownHTML(g, R, 3) : '<span style="font-size:13px;color:var(--gmut)">Nothing logged yet. The first entry is usually the opening faceoff.</span>';
-  const foot = '<footer class="gfoot"><div class="gstat">' + statusHTML(g, R) + '</div>'
+  const mic = voiceOn() ? '<button class="micbtn' + (VOICE.on ? ' on' : '') + '" aria-label="Hold to talk"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>' + (VOICE.on ? 'Listening' : 'Hold to talk') + '</span></button>' : '';
+  const foot = '<footer class="gfoot' + (voiceOn() ? ' v' : '') + '">' + mic + '<div class="gstat">' + statusHTML(g, R) + '</div>'
     + '<div class="grecent"><div class="top"><span>LATEST · TAP TO EDIT</span><button data-a="openSheet" data-s="plays">All plays (' + g.events.length + ') ›</button></div>' + recent + '</div>'
     + '<div class="gfin"><button data-a="undo" style="border:2px solid #D97706;background:transparent;color:var(--gundo)">Undo</button><button data-a="openEnd" style="border:0;background:var(--gink);color:var(--gbg)">End ' + esc(g.period) + ' ›</button></div></footer>';
   return '<div class="game' + (ui.light ? ' light' : '') + '" style="--mode:' + modeColor + '">'
@@ -959,7 +1052,7 @@ function statusHTML(g, R) {
 }
 
 /* ---------- number wheel (opens on an ice tap) ---------- */
-function playCounts(g, side) {
+function playCounts(g, side, noGk) {
   const c = {}; const inc = (id) => { if (id && id !== 'TEAM' && id !== 'NONE' && id !== 'UNK') c[id] = (c[id] || 0) + 1; };
   g.events.forEach((e) => {
     if (e.type === 'fo') { inc(side === 'm' ? e.cm : e.co); return; }
@@ -967,7 +1060,7 @@ function playCounts(g, side) {
     if (e.type === 'goalie') return inc(e.gk);
     inc(e.pid); if (e.type === 'shot' && e.result === 'Goal') { inc(e.a1); inc(e.a2); }
   });
-  const gk = goalieNow(g, side); if (gk && !c[gk]) c[gk] = 1;
+  const gk = goalieNow(g, side); if (!noGk && gk && !c[gk]) c[gk] = 1;
   return c;
 }
 function wheelList(g, side) {
@@ -983,41 +1076,70 @@ function wheelList(g, side) {
 }
 const WACTS = [['On net', 'ON NET', '#E2E8F0', '#0F172A', 's'], ['Missed', 'MISSED', '#FFFFFF', '#334155', 's'], ['Blocked', 'BLOCKED', '#94A3B8', '#0F172A', 's'], ['Goal', 'GOAL', '#16A34A', '#FFFFFF', 's'], ['hit', 'HIT', '#F97316', '#1C0A00', 'h'], ['to', 'GIVEAWAY', '#7C3AED', '#FFFFFF', 'h']];
 function wheelHTML(g) {
-  const W = ui.g.wheel; const other = W.t === 'm' ? 'o' : 'm';
-  const two = W.act === 'hit' || W.act === 'to';
-  const vw = window.innerWidth, vh = window.innerHeight;
-  const inner = wheelList(g, W.t), outer = two ? wheelList(g, other) : [];
-  const Ri = Math.min(196, vh / 2 - 70), Ro = Math.min(Ri + 92, vh / 2 - 34);
-  const ext = (two ? Ro : Ri) + 34;
-  const cx = Math.min(Math.max(W.cx, ext + 6), vw - ext - 6), cy = Math.min(Math.max(W.cy, ext + 6), vh - ext - 6);
-  const cnt = gview(g).chips === 'full' ? playCounts(g, W.t) : null, cntO = two && gview(g).chips === 'full' ? playCounts(g, other) : null;
-  const ring = (list, side, R, counts) => {
-    const T = gTeam(g, side), bg = jersey(g, side), nc = numColor(T, bg);
-    const n = list.length; const size = Math.max(40, Math.min(58, 2 * Math.PI * R / Math.max(n, 1) - 6));
-    return list.map((p, ix) => {
-      const ang = -Math.PI / 2 + ix * 2 * Math.PI / n;
-      const pos = 'left:' + (Math.cos(ang) * R).toFixed(1) + 'px;top:' + (Math.sin(ang) * R).toFixed(1) + 'px;width:' + size + 'px;height:' + size + 'px;';
-      if (p.add) return '<button class="wn add" data-a="pickOpen" data-s="' + side + '" data-for="wheel" style="' + pos + 'font-size:26px" aria-label="Add a ' + esc(T.short) + ' player">+</button>';
-      const on = W.side === side && W.pid === p.id;
-      if (p.team) return '<button class="wn logo' + (on ? ' on' : '') + '" data-a="wNum" data-s="' + side + '" data-v="TEAM" style="' + pos + '" aria-label="' + esc(T.short) + ', not sure who">' + logoHTML(T, Math.round(size * 0.72)) + '</button>';
-      const cold = counts && !counts[p.id];
-      return '<button class="wn' + (on ? ' on' : '') + (cold ? ' cold' : '') + '" data-a="wNum" data-s="' + side + '" data-v="' + p.id + '" style="' + pos + 'background:' + bg + ';color:' + nc + ';font-size:' + Math.round(size * 0.46) + 'px" aria-label="#' + esc(p.num) + ' ' + esc(playerName(p)) + '">' + esc(p.num) + '</button>';
+  const W = ui.g.wheel; const two = W.mode === 'pen' || W.act === 'hit' || W.act === 'to';
+  const vw = window.innerWidth, vh = window.innerHeight; const k = ringScale();
+  const sides = W.mode === 'pen' ? ['m', 'o'] : two ? [W.t, W.t === 'm' ? 'o' : 'm'] : [W.t];
+  const leftTeam = attackSide(g, 'm') === 'L' ? 'm' : 'o';
+  const cyIce = W.mode === 'pen' ? vh / 2 + 10 : W.cy;
+  let h = '<div class="wback" data-a="wCancel"></div>';
+  sides.forEach((side) => {
+    const T = gTeam(g, side);
+    const isShooter = W.mode !== 'pen' && side === W.t;
+    const used = playCounts(g, side, true); ((g.extra || {})[side] || []).forEach((id) => { used[id] = used[id] || 1; });
+    const all = dressedPlayers(g, side, true);
+    const inner = all.filter((p) => used[p.id]), outer = all.filter((p) => !used[p.id]);
+    const sel = W.side === side ? W.pid : null;
+    let mid = '';
+    if (isShooter) {
+      const acts = WACTS.filter(([v, , , , kk]) => kk === 's' || (v === 'hit' ? g.track.hits : g.track.tos)).map(([v, l, b, f]) => '<button class="' + (W.act === v ? 'on' : '') + '" data-a="wAct" data-v="' + v + '" style="background:' + b + ';color:' + f + (v === 'Missed' ? ';border-color:#CBD5E1' : '') + '">' + l + '</button>').join('');
+      const held = W.pid ? (W.pid === 'TEAM' ? T.short + ' (not sure)' : '#' + ((playerOf(g, W.side, W.pid) || {}).num || '')) : '';
+      const lbl = (WACTS.find((x) => x[0] === W.act) || [])[1] || '';
+      mid = '<div class="wact3" style="left:0;top:6px">' + acts + '</div><span class="wsel" style="left:0;top:' + (70 * k) + 'px">' + (lbl && held ? '' : lbl ? esc(lbl) + ' · now tap the player' : held ? esc(held) + ' · now tap the play' : 'Play and player, either order') + '</span>';
+    } else {
+      mid = '<span class="wmid" style="left:0;top:8px">' + (W.mode === 'pen' ? 'PENALTY' : (W.act === 'hit' ? 'HIT BY ' : 'GIVEAWAY BY ') + esc(T.short)) + '<em>' + (W.mode === 'pen' ? 'Tap the player. Logo = bench minor.' : 'or pick a ' + esc(gTeam(g, W.t).short) + ' player') + '</em></span>';
+    }
+    mid += '<button class="wn logo' + (sel === 'TEAM' ? ' on' : '') + '" data-a="wNum" data-s="' + side + '" data-v="TEAM" style="left:' + (-30 * k) + 'px;top:' + (-84 * k) + 'px;width:' + 46 * k + 'px;height:' + 46 * k + 'px" aria-label="' + esc(T.short) + (W.mode === 'pen' ? ' bench minor' : ', not sure who') + '">' + logoHTML(T, Math.round(32 * k)) + '</button>'
+      + '<button class="wn add" data-a="pickOpen" data-s="' + side + '" data-for="wheel" style="left:' + (30 * k) + 'px;top:' + (-84 * k) + 'px;width:' + 46 * k + 'px;height:' + 46 * k + 'px;font-size:' + 24 * k + 'px" aria-label="Number not listed">+</button>';
+    const tag = (W.mode === 'pen' ? esc(T.short) : isShooter ? esc(T.short) + ' SHOOTING' : esc(T.short)) ;
+    const left = side === leftTeam;
+    h += ringWheel(g, side, ringX(left, k), Math.min(Math.max(cyIce, 290 * k), vh - 300 * k), k, inner, outer, sel, 'wNum', mid, tag, 'wCancel',
+      isShooter && W.zone ? miniRink(W) : '');
+  });
+  return h;
+}
+function ringScale() { const vw = window.innerWidth, vh = window.innerHeight; return Math.max(0.62, Math.min(1, (vh / 2 - 46) / 250, (vw / 4 - 6) / 240)); }
+function ringX(left, k) { const vw = window.innerWidth; const ext = 240 * k; return left ? Math.max(ext + 4, vw * 0.25) : Math.min(vw - ext - 4, vw * 0.75); }
+function miniRink(W) { return '<div class="wmini zone ' + W.zone + '">' + rinkLines(W.zone) + '<span class="mk" style="left:' + ((W.zone === 'L' ? W.d : 1 - W.d) * 100) + '%;top:' + ((W.zone === 'L' ? 1 - W.lr : W.lr) * 100) + '%;width:13px;height:13px;border-radius:50%;background:#FBBF24;border:2px solid #0F172A"></span></div>'; }
+function dressedPlayers(g, side, withG) {
+  const T = gTeam(g, side); if (!T) return [];
+  const ids = dressedIds(g, T); const extra = ((g.extra || {})[side] || []).concat((g.foExtra || {})[side] || []);
+  const n = (p) => { const v = parseInt(p.num, 10); return isNaN(v) ? 999 : v; };
+  return T.players.filter((p) => (ids.indexOf(p.id) >= 0 || extra.indexOf(p.id) >= 0) && (withG || p.pos !== 'G')).sort((a, b) => n(a) - n(b));
+}
+/* one team's wheel: outer ring = everyone not used yet (light), inner ring = players already used (dark). Both fill from the top, clockwise, in number order. */
+function ringWheel(g, side, cx, cy, k, inner, outer, sel, act, mid, tag, closeA, below) {
+  const T = gTeam(g, side); const jb = jersey(g, side);
+  const bg = contrast(jb, '#FFFFFF') > 2.2 ? jb : contrast(T.colors.pri, '#FFFFFF') > 2.2 ? T.colors.pri : '#0F172A'; const nc = numColor(T, bg);
+  const Ro = 206 * k, Ri = 150 * k, ext = Ro + 32 * k, inR = Ri + 27 * k;
+  const ink = contrast(T.colors.pri, '#FFFFFF') > 3 ? T.colors.pri : '#0F172A';
+  const place = (list, R, base, cls) => {
+    const size = Math.max(30, Math.min(base, 2 * Math.PI * R / Math.max(list.length, 1) - 5));
+    const step = (size + 5) / R;
+    return list.map((p, i) => {
+      const a = -Math.PI / 2 + i * step;
+      const st = 'left:' + (Math.cos(a) * R).toFixed(1) + 'px;top:' + (Math.sin(a) * R).toFixed(1) + 'px;width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.46) + 'px;'
+        + (cls === 'in' ? 'background:' + bg + ';color:' + nc : 'color:' + ink + ';border-color:' + ink);
+      return '<button class="wn r' + cls + ((Array.isArray(sel) ? sel.indexOf(p.id) >= 0 : sel === p.id) ? ' on' : '') + '" data-a="' + act + '" data-s="' + side + '" data-v="' + p.id + '" style="' + st + '" aria-label="#' + esc(p.num) + ' ' + esc(playerName(p)) + '">' + esc(p.num) + '</button>';
     }).join('');
   };
-  const T = gTeam(g, W.t), O = gTeam(g, other);
-  const acts = WACTS.filter(([v, , , , k]) => k === 's' || (v === 'hit' ? g.track.hits : g.track.tos)).map(([v, l, b, f]) => '<button class="' + (W.act === v ? 'on' : '') + '" data-a="wAct" data-v="' + v + '" style="background:' + b + ';color:' + f + (v === 'Missed' ? ';border-color:#CBD5E1' : '') + '">' + l + '</button>').join('');
-  const tip = W.act ? (two ? 'Now the player · either team' : 'Now the shooter') : W.pid ? 'Now the play' : 'Play and player, either order';
-  let h = '<div class="wback" data-a="wCancel"></div><div class="wheel" style="left:' + cx + 'px;top:' + cy + 'px">';
-  if (two) h += '<div class="wdisc outer" style="left:0;top:0;width:' + 2 * (Ro + 34) + 'px;height:' + 2 * (Ro + 34) + 'px"></div>';
-  h += '<div class="wdisc" style="left:0;top:0;width:' + 2 * (Ri + 34) + 'px;height:' + 2 * (Ri + 34) + 'px"></div>';
-  h += '<span class="wtag" style="left:0;top:-120px;background:' + T.colors.pri + ';color:' + readable(T.colors.pri) + ';border:2px solid ' + T.colors.sec + '">' + (two ? 'INSIDE ' + esc(T.short) + ' · OUTSIDE ' + esc(O.short) : esc(T.short) + ' SHOOTING') + '</span>';
-  h += '<div class="wact" style="left:0;top:4px">' + acts + '</div>';
-  h += '<span class="wtip" style="left:0;top:-97px">' + esc(tip) + '</span>';
-  h += '<div class="wmini" style="left:0;top:' + Math.min(130, Ri - 66) + 'px"><div class="zone ' + W.zone + '">' + rinkLines(W.zone) + '<span class="mk" style="left:' + ((W.zone === 'L' ? W.d : 1 - W.d) * 100) + '%;top:' + ((W.zone === 'L' ? 1 - W.lr : W.lr) * 100) + '%;width:13px;height:13px;border-radius:50%;background:#FBBF24;border:2px solid #0F172A"></span></div></div>';
-  h += ring(inner, W.t, Ri, cnt) + (two ? ring(outer, other, Ro, cntO) : '');
-  h += '<button class="wx" data-a="wCancel" aria-label="Cancel" style="left:' + (ext * 0.72).toFixed(0) + 'px;top:' + (-ext * 0.72).toFixed(0) + 'px">✕</button>';
-  h += '</div>';
-  return h;
+  return '<div class="wheel" style="left:' + cx + 'px;top:' + cy + 'px">'
+    + '<div class="wdisc light" style="left:0;top:0;width:' + 2 * ext + 'px;height:' + 2 * ext + 'px"></div>'
+    + '<div class="wdisc" style="left:0;top:0;width:' + 2 * inR + 'px;height:' + 2 * inR + 'px"></div>'
+    + '<span class="wtag big" style="left:0;top:' + (-ext - 18) + 'px;background:' + T.colors.pri + ';color:' + readable(T.colors.pri) + ';border:2px solid ' + T.colors.sec + '">' + logoHTML(T, 20) + tag + '</span>'
+    + mid + place(outer, Ro, 44 * k, 'out') + place(inner, Ri, 50 * k, 'in')
+    + (inner.length ? '' : '<span class="wempty" style="left:0;top:' + (-Ri + 30 * k) + 'px">players move in here after their first play</span>')
+    + (below ? '<div style="left:' + (-ext * 0.8).toFixed(0) + 'px;top:' + (ext * 0.8).toFixed(0) + 'px">' + below + '</div>' : '')
+    + '<button class="wx" data-a="' + closeA + '" aria-label="Close" style="left:' + (ext * 0.74).toFixed(0) + 'px;top:' + (-ext * 0.74).toFixed(0) + 'px">✕</button></div>';
 }
 function lineupHTML(g) {
   const G = ui.g; const side = G.luSide || 'm'; const T = gTeam(g, side); const bg = jersey(g, side), nc = numColor(T, bg);
@@ -1032,8 +1154,9 @@ function lineupHTML(g) {
   const V = gview(g);
   return '<div class="sheet"><div class="row"><b class="num" style="font-size:22px">Lineup</b><span class="grow"></span><button class="btn sm" data-a="closeSheet" style="color:#0F172A;border-color:#CBD5E1">Done</button></div>'
     + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + ['m', 'o'].map((s2) => btns2(esc(gTeam(g, s2).short), 'luSide', s2, side === s2)).join('') + '</div>'
-    + '<span class="lbl">Numbers on the wheel</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + btns2('As they play', 'luView', 'play', V.chips === 'play') + btns2('Full roster', 'luView', 'full', V.chips === 'full') + '</div>'
-    + '<span style="font-size:12px;color:#475569">' + (V.chips === 'full' ? 'Everyone dressed is on the wheel. Players with no plays yet look faded. If someone isn’t here tonight, remove him.' : 'Numbers join the wheel the first time you use them. Use + on the wheel to add one.') + '</span>'
+
+    + '<span class="lbl">Faceoff wheel: usual centers start on the inside ring</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + btns2('Usual centers off', 'luUsual', 'false', !V.usual) + btns2('Usual centers on', 'luUsual', 'true', !!V.usual) + '</div>'
+    + '<span style="font-size:12px;color:#475569">' + 'Everyone dressed is on the outer ring of the wheels. A player moves to the inner ring after his first play. Remove anyone who isn’t here tonight.' + '</span>'
     + '<span class="lbl">Not tapped yet · ' + cold.length + '</span>' + (cold.length ? cold.map((p) => row(p, 'cold')).join('') : '<span style="font-size:12px;color:#475569">Everyone dressed has at least one play.</span>')
     + '<span class="lbl">Tapped · ' + hot.length + '</span>' + hot.map((p) => row(p, 'hot')).join('')
     + (out.length ? '<span class="lbl">Not dressed · ' + out.length + '</span>' + out.map((p) => row(p, 'out')).join('') : '')
@@ -1158,7 +1281,9 @@ function penSheetHTML(g) {
   else if (D.clock && !D.touched) endT = 'Showing the last time entered. Type the penalty time, or the power play won’t end on its own.';
   return '<div class="sheet"><div class="row"><span class="tag" style="background:#E11D48">PENALTY</span><b class="num" style="font-size:20px">' + esc(who) + '</b></div>'
     + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">' + [2, 4, 5, 10].map((m) => btns2(m + (m === 10 ? ' mis' : ' min'), 'draftMin', m, D.min === m, 'padding:0 4px;' + (D.min === m ? 'background:#E11D48;border-color:#E11D48' : ''))).join('') + '</div>'
-    + '<span class="lbl">Infraction (required)</span><div class="row" style="flex-wrap:wrap;gap:5px">' + INFRACTIONS.map((n) => '<button class="inf' + (D.inf === n ? ' on' : '') + '" data-a="draftInf" data-v="' + n + '">' + n + '</button>').join('') + '</div>'
+    + '<span class="lbl">Infraction</span><div class="infbig">' + topInfractions().map((n) => '<button class="' + (D.inf === n ? 'on' : '') + '" data-a="draftInf" data-v="' + n + '">' + n + '</button>').join('') + '</div>'
+    + (ui.g.infMore || (D.inf && topInfractions().indexOf(D.inf) < 0) ? '<div class="row" style="flex-wrap:wrap;gap:5px">' + INFRACTIONS.filter((n) => topInfractions().indexOf(n) < 0).map((n) => '<button class="inf' + (D.inf === n ? ' on' : '') + '" data-a="draftInf" data-v="' + n + '">' + n + '</button>').join('') + '</div>' : '<button class="opt" data-a="infMore" style="height:38px">More infractions…</button>')
+    + (D.clock && !D.touched ? '<button class="opt" data-a="penSameTime" style="height:44px;background:#FEF3C7;border-color:#F59E0B;color:#78350F;font-weight:800">Use ' + esc(clockFmt(D.clock)) + ' (time of the last entry)</button>' : '')
     + keypadHTML(D.clock, 'key', D.touched, D.period, g) + '<span style="font-size:12px;color:#475569;text-align:center">' + endT + '</span><span class="grow"></span>'
     + sheetFoot('closeSheet', 'savePen', D.inf ? 'Save penalty' : 'Pick an infraction', !!D.inf, '#E11D48') + '</div>';
 }
@@ -1233,6 +1358,7 @@ function fixSheetHTML(g) {
   if (e.type === 'shot' && e.result !== 'Goal') {
     body += '<span class="lbl">Result</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + RESULTS.map(([l]) => btns2(l, 'fixResult', l, e.result === l)).join('') + '</div>';
   }
+  if (e.type === 'shot' && e.result === 'Goal' && g.track.pm) { const why = pmBlocked(g, e); body += '<button class="opt" data-a="fixPM" style="height:46px">' + (why ? esc(why) : 'Plus/minus: ' + (e.pm ? (e.pm.m.length + e.pm.o.length) + ' on ice' : 'not entered') + ' · edit') + '</button>'; }
   if (e.type === 'shot' && e.result === 'Goal') body += '<button class="opt" data-a="fixGoal" style="height:46px;background:#DCFCE7;border-color:#16A34A">Edit goal: time, scorer, assists, strength</button><button class="opt" data-a="fixResult" data-v="On net" style="height:40px">Not a goal (make it a shot on net)</button>';
   if (e.type === 'pen') {
     body += '<span class="lbl">Minutes</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">' + [2, 4, 5, 10].map((m) => btns2(String(m), 'fixMin', m, e.min === m)).join('') + '</div>'
@@ -1284,6 +1410,7 @@ function dotToScreen(g, dot, period) {
 }
 function foModalHTML(g) {
   const F = ui.g.fo; const mT = gTeam(g, 'm'), oT = gTeam(g, 'o');
+  if (F.cm === undefined) F.cm = null; if (F.co === undefined) F.co = null; if (!F.dot) F.dot = { end: 'c', y: 'c' };
   const A = attackSide(g, 'm', F.period);
   const sel = F.dot ? dotToScreen(g, F.dot, F.period) : null;
   const ft = (x, y, w, h, extra) => '<span style="left:' + (x / 2).toFixed(3) + '%;top:' + (y / 0.85).toFixed(3) + '%;width:' + (w / 2).toFixed(3) + '%;height:' + (h / 0.85).toFixed(3) + '%;' + extra + '"></span>';
@@ -1306,16 +1433,16 @@ function foModalHTML(g) {
   const ready = !!F.dot && F.cm !== undefined && F.co !== undefined;
   const leftSide = A === 'L' ? 'm' : 'o', rightSide = leftSide === 'm' ? 'o' : 'm';
   const timeTxt = F.clock ? clockFmt(F.clock) + (F.touched ? '' : ' (last)') : 'no time';
-  const addBtn = (sd) => gview(g).fo === 'full' ? '<span></span>' : '<button class="foadd" data-a="pickOpen" data-s="' + sd + '" data-for="fo">' + logoHTML(gTeam(g, sd), 22) + '+ Add ' + esc(gTeam(g, sd).short) + ' center</button>';
+  const addBtn = () => '<span></span>';
   const strip = '<div class="fostrip">' + addBtn(leftSide) + '<span class="grow"></span><button class="opt" data-a="foKp" style="height:44px;display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:800;color:#475569">TIME</span><b class="num" style="font-size:22px;' + (F.clock && !F.touched ? 'opacity:.55' : '') + '">' + esc(timeTxt) + '</b><span style="font-size:12px;color:#475569">' + (F.kp ? 'close' : 'change') + '</span></button>'
     + (F.clock ? '<button class="opt" data-a="foNoTime" style="height:44px">' + (F.touched ? 'No time' : 'Skip time') + '</button>' : '')
     + '<span class="grow"></span>' + addBtn(rightSide) + '</div><div style="text-align:center;font-size:13px;color:#334155"><b>Strength:</b> ' + esc(strTxt) + '</div>';
   const kp = F.kp ? '<div style="width:260px;align-self:center">' + keypadHTML(F.clock, 'foKey', F.touched, F.period, g) + '</div>' : '';
   const AUTOW = { manual: 'Faceoff', cover: 'After the goalie cover', goal: 'After the goal', pen: 'After the penalty', icing: 'After the icing', offside: 'After the offside', start: 'Start of ' + periodName(F.period) };
-  const hint = F.auto && ready ? AUTOW[F.auto] + ': centers set to Not sure and the likely dot picked. Tap the winner, or fix the dot and centers first.' : !F.dot ? (F.icing ? 'Icing by ' + gTeam(g, F.icing).short + ': tap one of the highlighted dots in their end.' : 'Tap the faceoff dot, then each team’s center, then the winner.') : !ready ? 'Pick both centers (or ? if you’re not sure), then tap the winner.' : 'Tap the winning team’s button.';
+  const hint = F.auto && ready ? AUTOW[F.auto] + ': centers are Unsure and the likely dot is picked. Tap the winner, or fix the dot and tap Select first.' : !F.dot ? (F.icing ? 'Icing by ' + gTeam(g, F.icing).short + ': tap one of the highlighted dots in their end.' : 'Tap the faceoff dot, then each team’s center, then the winner.') : !ready ? 'Pick both centers (or ? if you’re not sure), then tap the winner.' : 'Tap the winning team’s button.';
   return '<div class="overlay" role="dialog" aria-modal="true" aria-label="Faceoff"><div class="modal" style="width:min(1220px,100%);padding:14px 16px;display:flex;flex-direction:column;gap:10px">'
     + '<div class="row"><b class="num" style="font-size:26px">FACEOFF · ' + esc(F.period) + '</b><span class="small" style="color:#475569;margin-left:8px">' + esc(hint) + '</span><span class="grow"></span>' + (F.auto && F.auto !== 'manual' && !F.eid ? '<button class="btn sm" data-a="foNotYet" style="background:#FEF3C7;color:#78350F;border-color:#F59E0B;height:46px;font-size:15px;margin-right:6px">Not yet</button>' : '') + '<button class="btn sm" data-a="foCancel" style="color:#0F172A;border-color:#CBD5E1">Cancel</button></div>'
-    + '<div class="fo3">' + foColHTML(g, leftSide, F, ready) + '<div style="display:flex;flex-direction:column;gap:8px;min-width:0">' + rink + strip + kp + '</div>' + foColHTML(g, rightSide, F, ready) + '</div></div></div>';
+    + '<div class="fo3">' + foColHTML(g, leftSide, F, ready) + '<div style="display:flex;flex-direction:column;gap:8px;min-width:0">' + rink + strip + kp + '</div>' + foColHTML(g, rightSide, F, ready) + '</div></div></div>' + (F.wheel && !ui.g.picker ? foWheelHTML(g, F) : '');
 }
 
 /* ---------- players shown "as they play" ---------- */
@@ -1391,14 +1518,64 @@ function pickerHTML(g) {
 }
 function foColHTML(g, side, F, ready) {
   const T = gTeam(g, side); const bg = jersey(g, side); const cur = side === 'm' ? F.cm : F.co;
-  const list = foCenters(g, side); const full = gview(g).fo === 'full';
-  const btns = list.map((p) => '<button class="focb' + (cur === p.id ? ' on' : '') + '" data-a="foSet" data-s="' + side + '" data-v="' + p.id + '" style="background:' + bg + ';color:' + numColor(T, bg) + '"><span class="n">' + esc(p.num) + '</span>' + (full ? '' : '<span class="l">' + esc((p.last || '').toUpperCase()) + '</span>') + '</button>').join('');
+  const p = cur ? playerOf(g, side, cur) : null;
   return '<div class="focol"><div class="band" style="background:' + T.colors.pri + ';color:' + readable(T.colors.pri) + '">' + logoHTML(T, 26) + '<b>' + esc(T.short) + '</b></div>'
-    + '<span class="lbl" style="text-align:center">' + (cur === undefined ? '<span class="need">pick a center</span>' : 'Center') + '</span>'
-    + '<div class="foclist' + (full ? ' full' : '') + '">' + btns
-    + '<button class="focb unk' + (cur === null ? ' on' : '') + '" data-a="foSet" data-s="' + side + '" data-v="">?<span class="l">Not sure</span></button>'
-    + '</div>'
-    + '<span class="grow"></span><button data-a="foWin" data-v="' + side + '" class="fowin" ' + (ready ? '' : 'disabled ') + 'style="background:' + (ready ? T.colors.pri : '#E2E8F0') + ';color:' + (ready ? readable(T.colors.pri) : '#64748B') + ';border-color:' + (ready ? T.colors.sec : '#CBD5E1') + '">' + esc(T.short) + ' WIN</button></div>';
+    + '<span class="lbl" style="text-align:center">Center</span>'
+    + '<button class="fopick unk' + (cur == null ? ' on' : '') + '" data-a="foSet" data-s="' + side + '" data-v="">UNSURE</button>'
+    + '<button class="fopick sel' + (p ? ' on' : '') + '" data-a="foWheel" data-s="' + side + '"' + (p ? ' style="background:' + bg + ';color:' + numColor(T, bg) + '"' : '') + '>'
+    + (p ? '<span class="n">#' + esc(p.num) + '</span><span class="l">' + esc((p.last || '').toUpperCase()) + '</span><span class="ch">change</span>' : 'SELECT<span class="sm">pick the center</span>') + '</button>'
+    + '<span class="grow"></span><button data-a="foWin" data-v="' + side + '" class="fowin" style="background:' + T.colors.pri + ';color:' + readable(T.colors.pri) + ';border-color:' + T.colors.sec + '">' + esc(T.short) + ' WIN</button></div>';
+}
+function goalStr(g, e) { const S = computeStats(g); const x = S.goals.find((q) => q.id === e.id); return x ? x.str : 'EV'; }
+function pmBlocked(g, e) {
+  if (!g.track.pm) return 'off';
+  if (e.period === 'SO') return 'Shootout goal: no plus/minus.';
+  if (goalStr(g, e) === 'PP') return 'Power-play goal: no plus/minus.';
+  return '';
+}
+function openPM(g, e, edit) {
+  const pre = e.pm ? { m: e.pm.m.slice(), o: e.pm.o.slice() } : { m: [], o: [] };
+  if (!e.pm) [e.pid, e.a1, e.a2].forEach((id) => { if (id && id !== 'TEAM' && id !== 'NONE' && id !== 'UNK' && pre[e.t].indexOf(id) < 0) pre[e.t].push(id); });
+  ui.g.pm = { eid: e.id, m: pre.m, o: pre.o, edit: !!edit }; if (!edit) ui.g.foHold = true;
+}
+function pmHTML(g) {
+  const PM = ui.g.pm; const e = g.events.find((x) => x.id === PM.eid); if (!e) return '';
+  const k = ringScale(); const vh = window.innerHeight;
+  const leftTeam = attackSide(g, 'm', e.period) === 'L' ? 'm' : 'o';
+  let h = '<div class="wback" data-a="pmSkip"></div>';
+  ['m', 'o'].forEach((side) => {
+    const T = gTeam(g, side); const used = playCounts(g, side, true);
+    const all = dressedPlayers(g, side, false);
+    const inner = all.filter((p) => used[p.id] || PM[side].indexOf(p.id) >= 0), outer = all.filter((p) => !(used[p.id] || PM[side].indexOf(p.id) >= 0));
+    const n = PM[side].length; const plus = side === e.t;
+    const mid = '<span class="wmid" style="left:0;top:0"><b style="font-size:' + 44 * k + 'px;line-height:1;color:' + (plus ? '#4ADE80' : '#F87171') + '">' + (plus ? '+1' : '−1') + '</b>' + esc(T.short) + '<em>' + n + ' picked · tap the skaters on the ice</em></span>';
+    h += ringWheel(g, side, ringX(side === leftTeam, k), vh / 2 - 10, k, inner, outer, PM[side], 'pmTog', mid, esc(T.short) + (plus ? ' · SCORED' : ' · SCORED ON'), 'pmSkip', '');
+  });
+  h += '<div class="pmbar"><b>Plus / minus</b><span>Who was on the ice for the goal?</span><button data-a="pmSkip">Skip</button><button class="go" data-a="pmSave">Save</button></div>';
+  return h;
+}
+function foDone(F, side) { if (!F.wheel) return; F.wDone = F.wDone || {}; F.wDone[side] = 1; if (F.wDone.m && F.wDone.o) F.wheel = null; }
+function foWheelHTML(g, F) {
+  const k = ringScale(); const vh = window.innerHeight; const V = gview(g);
+  const leftTeam = attackSide(g, 'm', F.period) === 'L' ? 'm' : 'o';
+  let h = '<div class="wback" data-a="foWheelClose"></div>';
+  ['m', 'o'].forEach((side) => {
+    const T = gTeam(g, side); const cur = side === 'm' ? F.cm : F.co;
+    const used = {}; g.events.forEach((e) => { if (e.type === 'fo') { const c = side === 'm' ? e.cm : e.co; if (c) used[c] = 1; } });
+    ((g.foExtra || {})[side] || []).forEach((id) => { used[id] = 1; });
+    const usual = V.usual ? usualCenters(g, side) : []; usual.forEach((id) => { used[id] = used[id] || 2; });
+    if (cur) used[cur] = used[cur] || 1;
+    const all = dressedPlayers(g, side, false);
+    const inner = all.filter((p) => used[p.id]), outer = all.filter((p) => !used[p.id]);
+    const done = F.wDone && F.wDone[side];
+    const mid = '<div class="wcenter" style="left:0;top:' + 16 * k + 'px">'
+      + '<button class="wunk' + (cur == null ? ' on' : '') + '" data-a="foSet" data-s="' + side + '" data-v="">UNSURE</button>'
+      + '<button class="wusual' + (V.usual ? ' on' : '') + '" data-a="foUsual">Usual centers: ' + (V.usual ? 'ON' : 'OFF') + '</button>'
+      + '<span class="wtip" style="position:static;transform:none;white-space:normal;text-align:center;max-width:190px">' + (done ? '✓ ' + esc(T.short) + ' set' : 'Tap ' + esc(T.short) + '’s center') + '</span></div>'
+      + '<button class="wn add" data-a="pickOpen" data-s="' + side + '" data-for="fo" style="left:0;top:' + (-84 * k) + 'px;width:' + 46 * k + 'px;height:' + 46 * k + 'px;font-size:' + 24 * k + 'px" aria-label="Number not listed">+</button>';
+    h += ringWheel(g, side, ringX(side === leftTeam, k), vh / 2 + 14, k, inner, outer, cur, 'foSet', mid, esc(T.short) + ' CENTER', 'foWheelClose', '');
+  });
+  return h;
 }
 
 /* ---------- period guard: clock went up, so a new period probably started ---------- */
@@ -1529,7 +1706,8 @@ const GA = {
   },
   mode(el) {
     const G = ui.g; const m = el.dataset.m; G.pending = null; G.reassign = null; G.hint = '';
-    if (m === 'hit' || m === 'to' || m === 'pen') { G.mode = ''; G.quick = m; return render(); }
+    if (m === 'pen') { G.mode = ''; G.wheel = { mode: 'pen', act: 'pen', side: null, pid: null }; return render(); }
+    if (m === 'hit' || m === 'to') { G.mode = ''; G.quick = m; return render(); }
     G.mode = G.mode === m ? '' : m; render();
   },
   quickPick(el) {
@@ -1541,21 +1719,40 @@ const GA = {
     toast((K === 'hit' ? 'Hit: ' : 'Giveaway: ') + (pid === 'TEAM' ? gTeam(g, side).short + ' (unknown)' : evWho(g, { t: side, pid }))); render();
   },
   wCancel() { ui.g.wheel = null; render(); },
+  pmTog(el) { const PM = ui.g.pm; const L = PM[el.dataset.s]; const i = L.indexOf(el.dataset.v); if (i >= 0) L.splice(i, 1); else if (L.length < 6) L.push(el.dataset.v); else toast('Six skaters already picked for that team.'); render(); },
+  pmSave() {
+    const g = curGame(), PM = ui.g.pm; const e = g.events.find((x) => x.id === PM.eid);
+    if (e) { e.pm = { m: PM.m.slice(), o: PM.o.slice() }; save(); buzz(); }
+    ui.g.pm = null; ui.g.foHold = false;
+    if (PM.edit) { ui.g.sheet = 'fix'; ui.g.fixId = PM.eid; }
+    toast('Plus/minus saved.'); render();
+  },
+  pmSkip() { const PM = ui.g.pm; ui.g.pm = null; ui.g.foHold = false; if (PM && PM.edit) { ui.g.sheet = 'fix'; ui.g.fixId = PM.eid; } render(); },
+  fixPM() { const g = curGame(), e = g.events.find((x) => x.id === ui.g.fixId); if (!e) return; const why = pmBlocked(g, e); if (why) { toast(why === 'off' ? 'Plus/minus is turned off for this game.' : why); return; } ui.g.sheet = null; openPM(g, e, true); render(); },
+  toastUndo() {
+    const g = curGame(), G = ui.g; const id = ui.toastUndo; ui.toastUndo = null; ui.lastLog = null;
+    const i = g ? g.events.findIndex((e) => e.id === id) : -1; if (i < 0) return;
+    const e = g.events[i]; g.events.splice(i, 1);
+    if (G.insertAfter === id) G.insertAfter = i > 0 ? g.events[i - 1].id : null;
+    if (G.fo && G.fo.auto && !G.fo.eid) G.fo = null;
+    G.pm = null; G.foHold = false; G.wheel = null;
+    save(); buzz(20); toast('Undone: ' + rowText(g, e, null).t1); render();
+  },
   wAct(el) {
     const W = ui.g.wheel; if (!W) return; const v = el.dataset.v;
-    W.act = W.act === v ? null : v;
+    W.act = v;
     if (W.act && W.act !== 'hit' && W.act !== 'to' && W.side && W.side !== W.t) { W.side = null; W.pid = null; }
     GA.wTry();
   },
   wNum(el) {
     const W = ui.g.wheel; if (!W) return; const side = el.dataset.s, pid = el.dataset.v;
-    if (W.side === side && W.pid === pid) { W.side = null; W.pid = null; return render(); }
     W.side = side; W.pid = pid; GA.wTry();
   },
   wTry() {
     const g = curGame(), G = ui.g, W = G.wheel;
     if (!W.act || !W.pid) return render();
     G.wheel = null; G.flash = W.side + W.pid;
+    if (W.act === 'pen') { G.sheet = 'pen'; G.draft = newDraft(g, { t: W.side, pid: W.pid, min: 2, inf: '' }); return render(); }
     if (W.act === 'hit' || W.act === 'to') {
       logEvent(g, { type: W.act, t: W.side, pid: W.pid, period: g.period });
       toast((W.act === 'hit' ? 'Hit: ' : 'Giveaway: ') + (W.pid === 'TEAM' ? gTeam(g, W.side).short + ' (not sure who)' : evWho(g, { t: W.side, pid: W.pid })));
@@ -1568,6 +1765,8 @@ const GA = {
   openCover() { ui.g.pending = null; ui.g.mode = ''; ui.g.wheel = null; ui.g.icing = 'cover'; render(); },
   openOffside() { ui.g.pending = null; ui.g.mode = ''; ui.g.icing = 'offside'; render(); },
   luSide(el) { ui.g.luSide = el.dataset.v; render(); },
+  luFo(el) { gview(curGame()).fo = el.dataset.v; save(); render(); },
+  luUsual(el) { gview(curGame()).usual = el.dataset.v === 'true'; save(); render(); },
   luView(el) { gview(curGame()).chips = el.dataset.v; save(); render(); },
   luRemove(el) {
     const g = curGame(); const side = ui.g.luSide || 'm'; const T = gTeam(g, side); const id = el.dataset.v;
@@ -1588,6 +1787,7 @@ const GA = {
     ui.g.icing = false;
     logEvent(g, { type: kind, t: side, pid: kind === 'cover' ? goalieNow(g, side) || 'TEAM' : 'TEAM', period: g.period });
     autoFO(g, kind, side, '');
+    toast((kind === 'cover' ? 'Goalie cover: ' : kind === 'offside' ? 'Offside: ' : 'Icing: ') + gTeam(g, side).short);
     render();
   },
   quickCancel() { if (ui.g.quick === 'fix') ui.g.reassign = null; ui.g.quick = null; render(); },
@@ -1609,12 +1809,14 @@ const GA = {
   draftInf(el) { const D = ui.g.draft; D.inf = D.inf === el.dataset.v ? '' : el.dataset.v; render(); },
   draftTeam(el) { ui.g.draft.t = el.dataset.v; ui.g.draft.gk = undefined; render(); },
   draftGk(el) { ui.g.draft.gk = el.dataset.v === 'EN' ? null : el.dataset.v; render(); },
+  infMore() { ui.g.infMore = true; render(); },
+  penSameTime() { const D = ui.g.draft; if (D && D.clock) { D.touched = true; render(); } },
   savePen() {
     const g = curGame(), D = ui.g.draft; if (!D.inf) return;
     if (periodGuard(g, D, () => GA.savePen())) return;
     const timed = D.touched && clockValid(g, D.clock, D.period);
     const at = timed ? clockFmt(D.clock) : '';
-    const go = () => { logEvent(g, { type: 'pen', t: D.t, pid: D.pid, min: D.min, inf: D.inf, period: D.period, at }); ui.g.sheet = null; ui.g.draft = null; ui.g.mode = ''; ui.g.flash = D.t + D.pid; autoFO(g, 'pen', D.t, at); render(); };
+    const go = () => { logEvent(g, { type: 'pen', t: D.t, pid: D.pid, min: D.min, inf: D.inf, period: D.period, at }); ui.g.sheet = null; ui.g.draft = null; ui.g.mode = ''; ui.g.flash = D.t + D.pid; ui.g.infMore = false; autoFO(g, 'pen', D.t, at); toast('Penalty: ' + (D.pid === 'TEAM' ? gTeam(g, D.t).short + ' bench minor' : evWho(g, D)) + ' · ' + D.inf + ' ' + D.min + (D.min === 10 ? '' : ' min')); render(); };
     timedCheck(g, D.period, at, insertPos(g), go);
   },
   saveGoalie() {
@@ -1643,7 +1845,7 @@ const GA = {
       const e = g.events.find((x) => x.id === D.eid); Object.assign(e, fields); save();
       ui.g.sheet = 'fix'; ui.g.fixId = e.id; ui.g.draft = null; toast('Goal updated.'); return render();
     }
-    const go = () => { logEvent(g, Object.assign({ type: 'shot', d: D.d, lr: D.lr }, fields)); ui.g.sheet = null; ui.g.draft = null; ui.g.flash = D.t + D.pid; autoFO(g, 'goal', D.t, at); toast('Goal saved.'); render(); };
+    const go = () => { const ev = logEvent(g, Object.assign({ type: 'shot', d: D.d, lr: D.lr }, fields)); ui.g.sheet = null; ui.g.draft = null; ui.g.flash = D.t + D.pid; autoFO(g, 'goal', D.t, at); const why = pmBlocked(g, ev); if (!why) openPM(g, ev); toast('Goal saved.' + (why && g.track.pm ? ' ' + why : '')); render(); };
     timedCheck(g, D.period, at, insertPos(g), go);
   },
   ppPick(el) {
@@ -1690,14 +1892,17 @@ const GA = {
     }
     if (P.for === 'fo') {
       g.foExtra = g.foExtra || {}; (g.foExtra[P.side] = g.foExtra[P.side] || []).push(pid);
-      if (P.side === 'm') ui.g.fo.cm = pid; else ui.g.fo.co = pid; save(); return render();
+      if (P.side === 'm') ui.g.fo.cm = pid; else ui.g.fo.co = pid; foDone(ui.g.fo, P.side); save(); return render();
     }
     g.extra = g.extra || {}; (g.extra[P.side] = g.extra[P.side] || []).push(pid); save();
     const G = ui.g;
     if (G.pending || G.mode || G.reassign || G.sheet === 'goal') return GA.chip({ dataset: { side: P.side, pid } });
     G.flash = P.side + pid; render();
   },
-  foSet(el) { const F = ui.g.fo; const v = el.dataset.v || null; if (el.dataset.s === 'm') F.cm = v; else F.co = v; render(); },
+  foSet(el) { const F = ui.g.fo; const v = el.dataset.v || null; if (el.dataset.s === 'm') F.cm = v; else F.co = v; foDone(F, el.dataset.s); render(); },
+  foWheel(el) { const F = ui.g.fo; F.wheel = true; F.wDone = {}; render(); },
+  foWheelClose() { ui.g.fo.wheel = null; render(); },
+  foUsual() { const V = gview(curGame()); V.usual = !V.usual; save(); render(); },
   foCancel() { ui.g.fo = null; ui.g.foNext = null; if (ui.g.fixBack) { ui.g.sheet = 'fix'; ui.g.fixBack = false; } render(); },
   foWin(el) {
     const g = curGame(), F = ui.g.fo; if (F.cm === undefined || F.co === undefined) return;
@@ -1813,6 +2018,145 @@ const GA = {
   openReport() { const g = curGame(); ui.reportUpto = g.period; ui.reportFinal = false; ui.view = 'report'; render(); }
 };
 
+
+/* =========================================================
+   Voice entry: hold the mic, say the play, let go
+   ========================================================= */
+const VOICE = { rec: null, on: false, heard: '', alts: [], err: null, t0: 0 };
+function voiceOn() { return db.settings.voice !== false; }
+function voiceOK() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function say(text) {
+  if (db.settings.readback === false) return;
+  try { const u = new SpeechSynthesisUtterance(text); u.rate = 1.1; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { /* no speech out */ }
+}
+function voiceStart() {
+  if (VOICE.on) { voiceStop(); return; }
+  if (!voiceOK()) { buzz([30, 60, 30]); toast('Voice isn’t available here. It works in the app on your tablet in Chrome.'); return; }
+  const R = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  R.lang = 'en-US'; R.interimResults = true; R.maxAlternatives = 5; R.continuous = false;
+  Object.assign(VOICE, { rec: R, on: true, heard: '', alts: [], err: null, t0: Date.now() });
+  R.onresult = (ev) => { const res = ev.results[ev.results.length - 1]; VOICE.heard = res[0].transcript; if (res.isFinal) VOICE.alts = Array.from(res).map((a) => a.transcript); renderLayer(); };
+  R.onerror = (ev) => { VOICE.err = ev.error; };
+  R.onend = () => { VOICE.on = false; const alts = VOICE.alts.length ? VOICE.alts : VOICE.heard ? [VOICE.heard] : []; const err = VOICE.err; VOICE.err = null; render(); voiceHandle(alts, err); };
+  try { R.start(); buzz(15); } catch (e) { VOICE.on = false; toast('Couldn’t start the microphone. Try again.'); }
+  render();
+}
+function voiceStop() { try { if (VOICE.rec) VOICE.rec.stop(); } catch (e) { /* already stopped */ } }
+document.addEventListener('pointerdown', (e) => { if (e.target.closest('.micbtn')) { e.preventDefault(); VOICE.down = Date.now(); voiceStart(); } });
+document.addEventListener('pointerup', () => { if (VOICE.down && Date.now() - VOICE.down > 450 && VOICE.on) voiceStop(); VOICE.down = 0; });
+
+const NUMW = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+const TENW = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const SOUNDW = { to: 2, too: 2, for: 4, fore: 4, ate: 8, won: 1 };
+const INFW = [['too many', 'Too many men'], ['high stick', 'High stick'], ['cross', 'Cross-check'], ['unsportsman', 'Unsportsmanlike'], ['trip', 'Tripping'], ['hook', 'Hooking'], ['slash', 'Slashing'], ['hold', 'Holding'], ['rough', 'Roughing'], ['interfer', 'Interference'], ['board', 'Boarding']];
+function teamAliases(g) {
+  const skip = ['high', 'school', 'hockey', 'the', 'area', 'club', 'team', 'of', 'and', 'co', 'op'];
+  const out = [];
+  ['m', 'o'].forEach((side) => {
+    const T = gTeam(g, side); if (!T) return;
+    const words = (T.short + ' ' + T.name).toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).filter((w) => w.length > 2 && skip.indexOf(w) < 0);
+    words.forEach((w) => { out.push([w, side]); if (w.endsWith('s')) out.push([w.slice(0, -1), side]); });
+  });
+  if (!g.scout) [['us', 'm'], ['we', 'm'], ['our', 'm'], ['ours', 'm'], ['them', 'o'], ['they', 'o'], ['their', 'o'], ['opponent', 'o']].forEach((x) => out.push(x));
+  return out;
+}
+function voiceParse(g, raw) {
+  const text = ' ' + String(raw || '').toLowerCase().replace(/#/g, ' number ').replace(/[-–,.!?]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const has = (re) => re.test(text);
+  let type = '', result = '';
+  if (has(/ (undo|scratch that|cancel that) /)) type = 'undo';
+  else if (has(/ (face ?off|faceoffs|draw) /)) type = 'fo';
+  else if (has(/ (icing|iced) /)) type = 'icing';
+  else if (has(/ off ?sides? /)) type = 'offside';
+  else if (has(/ (cover|covers|covered|froze|freezes|freeze|frozen) /)) type = 'cover';
+  else if (has(/ (penalty|minor|major|misconduct|bench) /) || INFW.some(([k]) => text.indexOf(' ' + k) >= 0)) type = 'pen';
+  else if (has(/ on (goal|net|target) /)) { type = 'shot'; result = 'On net'; }
+  else if (has(/ (goal|scores|scored|score) /)) { type = 'shot'; result = 'Goal'; }
+  else if (has(/ (hit|hits|check|checked|checks|laid|lays|crushed) /)) type = 'hit';
+  else if (has(/ (give ?away|giveaways|turn ?over|turnovers|gave it away|coughed) /)) type = 'to';
+  else if (has(/ (block|blocked|blocks) /)) { type = 'shot'; result = 'Blocked'; }
+  else if (has(/ (miss|missed|misses|wide|high) /)) { type = 'shot'; result = 'Missed'; }
+  else if (has(/ (shot|shoots|save|saved|saves) /)) { type = 'shot'; result = 'On net'; }
+  // numbers
+  const tk = text.trim().split(' '); const nums = [];
+  for (let i = 0; i < tk.length; i++) {
+    const w = tk[i], nx = tk[i + 1];
+    if (/^\d{1,2}$/.test(w)) { if (nx && /^minutes?$/.test(nx)) continue; nums.push(+w); continue; }
+    if (w === 'number' && nx && SOUNDW[nx] != null) { nums.push(SOUNDW[nx]); i++; continue; }
+    if (TENW[w] != null) { if (nx && NUMW[nx] != null && NUMW[nx] < 10) { nums.push(TENW[w] + NUMW[nx]); i++; } else nums.push(TENW[w]); continue; }
+    if (NUMW[w] != null) { if (nx && /^minutes?$/.test(nx)) continue; nums.push(NUMW[w]); }
+  }
+  // team
+  let side = null; const al = teamAliases(g);
+  for (const w of tk) { const hit = al.find(([a]) => a === w); if (hit) { side = hit[1]; break; } }
+  const W = ui.g.wheel;
+  const find = (sd, n) => { const T = gTeam(g, sd); const d = dressedPlayers(g, sd, true).find((p) => String(+p.num) === String(n)); return d || T.players.find((p) => String(+p.num) === String(n)); };
+  const R = { ok: true, type, result, side, pid: null, text: raw };
+  if (type === 'undo') return R;
+  if (!type) {
+    if (W && W.mode !== 'pen' && nums.length) { const sd = side || W.t; const p = find(sd, nums[0]); if (!p) return { ok: false, why: 'No #' + nums[0] + ' on ' + gTeam(g, sd).short + '.' }; return Object.assign(R, { type: 'pick', side: sd, pid: p.id }); }
+    return { ok: false, why: 'Say what happened: shot, goal, hit, giveaway, penalty…' };
+  }
+  if (['fo', 'icing', 'offside', 'cover'].indexOf(type) >= 0) {
+    if (!side) return { ok: false, why: 'Which team? Say the team name too.' };
+    return R;
+  }
+  if (!side && nums.length) {
+    if (W && W.mode !== 'pen' && type === 'shot') side = W.t;
+    else { const c = ['m', 'o'].filter((sd) => find(sd, nums[0])); if (c.length === 1) side = c[0]; else if (W && W.t && c.indexOf(W.t) >= 0 && type === 'shot') side = W.t; }
+    if (!side) return { ok: false, why: '#' + nums[0] + ' could be either team. Say the team name too.' };
+  }
+  if (!side && W && W.mode !== 'pen' && type === 'shot') side = W.t;
+  if (!side) return { ok: false, why: 'Which team? Say the team name too.' };
+  R.side = side;
+  if (nums.length) { const p = find(side, nums[0]); if (!p) return { ok: false, why: 'No #' + nums[0] + ' on ' + gTeam(g, side).short + '.' }; R.pid = p.id; }
+  else R.pid = 'TEAM';
+  if (type === 'shot' && result === 'Goal') {
+    if (has(/ unassisted /)) { R.a1 = 'NONE'; R.a2 = 'NONE'; }
+    else { const as = nums.slice(1, 3).map((n) => find(side, n)).filter(Boolean); if (as[0]) { R.a1 = as[0].id; R.a2 = as[1] ? as[1].id : 'NONE'; } }
+  }
+  if (type === 'pen') {
+    const inf = INFW.find(([k]) => text.indexOf(' ' + k) >= 0); R.inf = inf ? inf[1] : '';
+    R.min = has(/ double minor | four minutes? /) ? 4 : has(/ major | five minutes? /) ? 5 : has(/ misconduct | ten minutes? /) ? 10 : 2;
+    if (has(/ bench /)) R.pid = 'TEAM';
+  }
+  return R;
+}
+function voiceHandle(alts, err) {
+  const g = curGame(); if (!g || ui.view !== 'game') return;
+  if (!alts.length) {
+    const why = err === 'not-allowed' || err === 'service-not-allowed' ? 'The microphone is blocked. Allow it for this app in Chrome’s site settings.' : err === 'network' ? 'Voice needs an internet connection. Turn on your hotspot.' : err === 'no-speech' ? 'Didn’t hear anything.' : err === 'aborted' ? '' : 'Didn’t catch that.';
+    if (why) { buzz([30, 60, 30]); say('Didn’t catch that'); toast(why); }
+    return;
+  }
+  let R = null, first = null;
+  for (const a of alts) { const r = voiceParse(g, a); if (!first) first = r; if (r.ok) { R = r; break; } }
+  if (!R) { buzz([30, 60, 30]); say('Didn’t catch that'); toast('Didn’t catch: “' + alts[0] + '”. ' + (first && first.why ? first.why : '')); return; }
+  voiceDo(g, R);
+}
+function voiceDo(g, R) {
+  const G = ui.g; const W = G.wheel; const who = (sd, pid) => (pid === 'TEAM' ? gTeam(g, sd).short + ', not sure who' : evWho(g, { t: sd, pid }));
+  const done = (msg) => { toast('Voice: ' + msg); say(msg.replace(/#/g, 'number ')); render(); };
+  if (R.type === 'undo') { GA.undo(); say('Undone'); return; }
+  if (R.type === 'pick') { GA.wNum({ dataset: { s: R.side, v: R.pid } }); say(who(R.side, R.pid)); return; }
+  if (R.type === 'fo') { if (!G.fo) GA.openFO(); if (G.fo) { GA.foWin({ dataset: { v: R.side } }); say(gTeam(g, R.side).short + ' won the faceoff'); } return; }
+  if (R.type === 'icing' || R.type === 'offside' || R.type === 'cover') { G.wheel = null; G.icing = R.type; GA.icingTeam({ dataset: { s: R.side } }); say((R.type === 'cover' ? 'Goalie cover, ' : R.type === 'offside' ? 'Offside, ' : 'Icing, ') + gTeam(g, R.side).short); return; }
+  if (R.type === 'pen') { G.wheel = null; G.sheet = 'pen'; G.draft = newDraft(g, { t: R.side, pid: R.pid, min: R.min, inf: R.inf }); render(); say('Penalty, ' + who(R.side, R.pid).replace(/#/g, 'number ') + (R.inf ? ', ' + R.inf : '') + '. Check the time and save.'); return; }
+  if (R.type === 'hit' || R.type === 'to') { G.wheel = null; logEvent(g, { type: R.type, t: R.side, pid: R.pid, period: g.period }); G.flash = R.side + R.pid; done((R.type === 'hit' ? 'Hit, ' : 'Giveaway, ') + who(R.side, R.pid)); return; }
+  if (R.type === 'shot') {
+    const spot = W && W.mode !== 'pen' && W.t === R.side ? W : null;
+    G.wheel = null;
+    G.pending = { zone: spot ? spot.zone : null, t: R.side, d: spot ? spot.d : null, lr: spot ? spot.lr : null, result: R.result, pid: R.pid };
+    GA.logPendingShot(R.side, R.pid);
+    if (R.result === 'Goal') { if (R.a1 && G.draft) { G.draft.a1 = R.a1; G.draft.a2 = R.a2 || 'NONE'; G.draft.focus = null; } render(); say('Goal, ' + who(R.side, R.pid).replace(/#/g, 'number ') + '. Enter the time and save.'); return; }
+    done((R.result === 'On net' ? 'Shot on net, ' : R.result === 'Missed' ? 'Missed shot, ' : 'Blocked shot, ') + who(R.side, R.pid) + (spot ? '' : ' (no spot)'));
+  }
+}
+function voiceBubbleHTML() {
+  if (!VOICE.on) return '';
+  return '<div class="vbubble" role="status"><span class="dot"></span><div><b>Listening…</b><span>' + (VOICE.heard ? '“' + esc(VOICE.heard) + '”' : 'e.g. “giveaway Eagles twelve” · “shot on net seventeen” · “hit Badgers nine”') + '</span></div></div>';
+}
+
 /* ---------- drag to arrange ---------- */
 let drag = null;
 document.addEventListener('pointerdown', (e) => {
@@ -1881,6 +2225,7 @@ function renderWelcome() {
 }
 
 /* ---------- games ---------- */
+function siteOf(g) { return g.neutral ? 'neutral' : g.home ? 'home' : 'away'; }
 function gameTitle(g) { const o = gTeam(g, 'o'); return o ? o.short : 'Opponent not set'; }
 function renderGames() {
   if (!db.teams.length) return renderWelcome();
@@ -1891,7 +2236,7 @@ function renderGames() {
     const score = S ? S.tot.m.goals + '–' + S.tot.o.goals : '';
     const waitN = Object.values(g.sent).filter((x) => x.status === 'waiting').length;
     return '<button class="gcard' + (sel && sel.id === g.id ? ' on' : '') + '" data-a="pickGame" data-id="' + g.id + '">'
-      + '<span class="row" style="width:100%;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)"><span>' + esc(fmtDate(g.date)) + (g.time ? ' · ' + esc(fmtTime(g.time)) : '') + '</span><span>' + (g.status === 'live' ? '<b style="color:#B45309">LIVE · ' + esc(g.period || '') + '</b>' : g.scout ? 'SCOUTING' : g.home ? 'HOME' : 'AWAY') + '</span></span>'
+      + '<span class="row" style="width:100%;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)"><span>' + esc(fmtDate(g.date)) + (g.time ? ' · ' + esc(fmtTime(g.time)) : '') + '</span><span>' + (g.status === 'live' ? '<b style="color:#B45309">LIVE · ' + esc(g.period || '') + '</b>' : g.scout ? 'SCOUTING' : g.neutral ? 'NEUTRAL' : g.home ? 'HOME' : 'AWAY') + '</span></span>'
       + '<span class="row" style="gap:8px">' + logoHTML(m, 28) + '<span class="small muted">vs</span>' + logoHTML(o, 28) + '<b style="font-size:15px">' + esc(gameTitle(g)) + '</b><span class="grow"></span><b class="num" style="font-size:22px">' + score + '</b></span>'
       + '<span class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">' + esc(g.rink || (m ? m.name : '')) + (waitN ? ' · <b style="color:#B45309">' + waitN + ' report' + (waitN === 1 ? '' : 's') + ' waiting</b>' : '') + '</span>'
       + '</button>';
@@ -1919,7 +2264,8 @@ function setupHTML(g) {
     + '<label class="f">' + (g.scout ? 'Team 2' : 'Opponent') + '<span class="row">' + logoHTML(o, 40) + teamSel('oppTeamId', g.oppTeamId, db.teams.filter((t) => t.id !== g.myTeamId).sort((a, b) => a.name.localeCompare(b.name)), 'Choose opponent') + '</span></label></div>'
     + '<div class="' + (g.scout ? 'warn' : 'ok') + ' row" style="gap:12px;flex-wrap:wrap"><span class="grow"><b>' + (g.scout ? 'Scouting game:' : 'Counts in season reports.') + '</b> ' + (g.scout ? 'tracked and reported like any game, but it never counts in anyone’s season report.' : 'This game is included in the season report for your starred team.') + '</span><div class="seg" style="min-width:260px">' + [[false, 'Counts in season'], [true, 'Scouting only']].map(([v, l]) => '<button class="' + (!!g.scout === v ? 'on' : '') + '" data-a="gset" data-f="scout" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>'
     + '<div class="g3"><label class="f">Date<input class="in" type="date" data-bind="g.date" value="' + esc(g.date) + '"></label><label class="f">Time<input class="in" type="time" data-bind="g.time" value="' + esc(g.time) + '"></label><label class="f">Rink<input class="in" data-bind="g.rink" value="' + esc(g.rink) + '" placeholder="Rink name"></label></div>'
-    + '<div class="g3"><div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">' + (g.scout ? esc((m || {}).short || 'Team 1') + ' is' : 'We are') + seg('home', [[true, 'Home'], [false, 'Away']], g.home) + '</div>'
+    + '<div class="g3"><div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">' + (g.scout ? esc((m || {}).short || 'Team 1') + ' is' : 'We are') + '<div class="seg">' + [['home', 'Home'], ['away', 'Away'], ['neutral', 'Neutral site']].map(([v, l]) => '<button class="' + (siteOf(g) === v ? 'on' : '') + '" data-a="gsite" data-v="' + v + '">' + l + '</button>').join('') + '</div>'
+    + (g.neutral ? '<span style="font-weight:600">Listed as home (home jerseys)</span>' + seg('home', [[true, esc((m || {}).short || 'Team 1')], [false, esc((o || {}).short || 'Team 2')]], g.home) : '') + '</div>'
     + '<div style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">Format' + seg('format', [['3P', '3 periods'], ['2H', '2 halves']], g.format) + '</div>'
     + '<label class="f">Period length (minutes)<input class="in" type="number" min="1" max="30" inputmode="numeric" data-bind="g.periodLen" value="' + g.periodLen + '"></label></div>'
     + '<div class="g3"><div style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">Overtime periods<div class="row" style="height:46px;border:1.5px solid var(--fieldline);border-radius:10px;overflow:hidden;gap:0"><button data-a="otStep" data-v="-1" aria-label="Fewer overtime periods" style="width:50px;height:100%;border:0;background:var(--panel2);font-size:20px;font-weight:700">−</button><span class="grow" style="text-align:center;font-size:16px;font-weight:700">' + (otCountOf(g) ? otCountOf(g) : 'None') + '</span><button data-a="otStep" data-v="1" aria-label="More overtime periods" style="width:50px;height:100%;border:0;background:var(--panel2);font-size:20px;font-weight:700">+</button></div></div>'
@@ -1939,13 +2285,12 @@ function setupHTML(g) {
     const mini = (T, bg) => '<span style="width:58px;height:52px;border-radius:10px;background:' + bg + ';border:1.5px solid #94A3B8;display:flex;flex-direction:column;justify-content:center;padding:0 8px"><span class="num" style="font-size:22px;line-height:1;color:' + numColor(T, bg) + '">17</span><span style="font-size:9px;font-weight:800;color:' + readable(bg) + '">' + esc((T.short || '').slice(0, 8)) + '</span></span>';
     out += '<div class="' + (close ? 'warn' : 'ok') + ' row" style="gap:12px">' + mini(m, jm) + mini(o, jo) + '<span class="grow">' + (close ? '<b>Colors look alike.</b> The two sides may be hard to tell apart.' : '<b>Colors check:</b> easy to tell apart.') + '</span>' + (close ? '<button class="btn sm ghost" data-a="swapOppJersey">Switch ' + esc(o.short) + ' jersey</button>' : '') + '</div>';
     out += '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:var(--ink2)">Stats to track</span><div class="row" style="flex-wrap:wrap;gap:8px">'
-      + [['hits', 'Hits'], ['tos', 'Giveaways'], ['pens', 'Penalties + power play'], ['assists', 'Assists'], ['goalies', 'Goalie stats']].map(([k, l]) => '<button class="pill' + (g.track[k] ? ' on' : '') + '" data-a="gtrack" data-k="' + k + '">' + (g.track[k] ? '✓ ' : '+ ') + l + '</button>').join('')
+      + [['hits', 'Hits'], ['tos', 'Giveaways'], ['pens', 'Penalties + power play'], ['assists', 'Assists'], ['pm', 'Plus/minus'], ['goalies', 'Goalie stats']].map(([k, l]) => '<button class="pill' + (g.track[k] ? ' on' : '') + '" data-a="gtrack" data-k="' + k + '">' + (g.track[k] ? '✓ ' : '+ ') + l + '</button>').join('')
       + '<span class="pill on" style="opacity:.75">✓ Shots, results + shot map</span><span class="pill on" style="opacity:.75">✓ Goals</span></div></div>';
     const V = gview(g);
-    out += '<div class="g3"><div style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">Numbers on the ice wheel<div class="seg">' + [['play', 'As they play'], ['full', 'Full roster']].map(([v, l]) => '<button class="' + (V.chips === v ? 'on' : '') + '" data-a="gviewSet" data-k="chips" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>'
-      + '<div style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">Faceoff centers<div class="seg">' + [['play', 'As they take draws'], ['full', 'Full roster']].map(([v, l]) => '<button class="' + (V.fo === v ? 'on' : '') + '" data-a="gviewSet" data-k="fo" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>'
-      + (V.fo === 'play' ? '<div style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">Start with usual centers<div class="seg">' + [[false, 'No, start empty'], [true, 'Yes']].map(([v, l]) => '<button class="' + (V.usual === v ? 'on' : '') + '" data-a="gviewSet" data-k="usual" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>' : '<span></span>') + '</div>'
-      + '<span class="small muted" style="margin-top:-8px">“As they play” starts each side with just the logo chip and a + Player button; players appear the first time they make a play. Usual centers come from faceoffs in your finished games.</span>';
+    out += '<div class="g3">'
+      + (true ? '<div style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)">Usual centers on the faceoff wheel<div class="seg">' + [[false, 'Off'], [true, 'On']].map(([v, l]) => '<button class="' + (V.usual === v ? 'on' : '') + '" data-a="gviewSet" data-k="usual" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>' : '<span></span>') + '</div>'
+      + '<span class="small muted" style="margin-top:-8px">On the wheels, everyone dressed starts on the outer ring and moves to the inner ring after his first play. Usual centers (from your finished games) can start on the inner ring of the faceoff wheel.</span>';
     [['m', m], ['o', o]].forEach(([side, T]) => {
       const ids = dressedIds(g, T);
       const ps = sortedPlayers(T);
@@ -2065,6 +2410,11 @@ function renderSettings() {
     + '<div class="panel" style="display:flex;flex-direction:column;gap:12px"><h2>Backup</h2><p class="small muted" style="margin:0">Everything lives on this tablet only. Save a backup after games so a lost tablet or cleared browser data doesn’t lose your season. A backup can be restored here or on a new tablet.</p>'
     + '<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-a="exportBackup">Save backup file</button><label class="btn ghost">Restore from backup<input type="file" accept=".json,application/json" data-a-change="import" class="hidden"></label></div>'
     + '<span class="small muted">' + db.teams.length + ' schools · ' + db.games.length + ' games · ' + Math.round(bytes / 1024) + ' KB used' + (db.settings.lastBackup ? ' · last backup ' + new Date(db.settings.lastBackup).toLocaleDateString() : ' · no backup saved yet') + '</span></div>'
+    + '<div class="panel" style="display:flex;flex-direction:column;gap:12px"><h2>Voice entry</h2><p class="small muted" style="margin:0">A Hold to talk button on the game screen. Hold it, say the play, let go. Tapping still works exactly the same. Needs Chrome on the tablet and usually an internet connection (your hotspot).</p>'
+    + '<div class="row" style="flex-wrap:wrap;gap:16px"><div class="f">Voice button<div class="seg">' + [[true, 'On'], [false, 'Off']].map(([v, l]) => '<button class="' + (voiceOn() === v ? 'on' : '') + '" data-a="setVoice" data-k="voice" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>'
+    + '<div class="f">Read each entry back out loud<div class="seg">' + [[true, 'On'], [false, 'Off']].map(([v, l]) => '<button class="' + ((db.settings.readback !== false) === v ? 'on' : '') + '" data-a="setVoice" data-k="readback" data-v="' + v + '">' + l + '</button>').join('') + '</div></div></div>'
+    + '<div class="vhelp"><b>What to say</b>' + [['Shot', '“shot on net 17” · “missed 12” · “blocked Eagles 4”'], ['Goal', '“goal Badgers 17 assist 9 and 4” · “goal 12 unassisted”'], ['Hit / giveaway', '“hit Eagles 18” · “giveaway Badgers 6” · “giveaway Eagles” (not sure who)'], ['Penalty', '“penalty Badgers 21 tripping” · “Eagles 2 roughing” · “bench minor Eagles”'], ['Whistles', '“icing Eagles” · “offside Badgers” · “goalie cover Badgers” · “faceoff Eagles” (who won)'], ['Fix', '“undo”']].map(([a, b]) => '<div><span>' + a + '</span>' + b + '</div>').join('')
+    + '<p class="small muted" style="margin:6px 0 0">Tap the ice first and the shot keeps its spot; you can also just say the number with the wheel open. Leave out the team when the number is only on one team. Use team names (“Eagles”, “Badgers”, or “us” / “them”), not jersey colors.</p></div></div>'
     + '<div class="panel" style="display:flex;flex-direction:column;gap:12px"><h2>Start over</h2><div class="row" style="flex-wrap:wrap"><button class="btn ghost" data-a="loadSample">Load sample data</button><button class="btn danger" data-a="resetAll">Erase everything</button></div><span class="small muted">Loading sample data adds sample teams and a game next to your own. Erase removes all teams, games, and reports from this tablet.</span></div>'
     + '</div>';
 }
@@ -2109,7 +2459,7 @@ function reportDoc(g, upto, isFinal) {
   const keyLine = usedPeriods(g).map((p) => { const i = S.periods.indexOf(p); const cur = repFinal ? i >= 0 : p === upto; return '<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:50%;background:' + PC[p] + ';opacity:' + (cur ? 1 : i >= 0 ? 0.5 : 0.2) + '"></span><span style="font-weight:' + (cur ? 800 : 600) + ';color:' + (i >= 0 ? '#0F172A' : '#94A3B8') + '">' + p + '</span></span>'; }).join('');
   const teamHead = (T, s, right) => '<div style="display:flex;align-items:center;gap:14px;' + (right ? 'flex-direction:row-reverse;text-align:right' : '') + '">' + logoHTML(T, 68) + '<span style="display:flex;flex-direction:column"><span class="num" style="font-size:32px;line-height:1;color:' + (contrast(T.colors.pri, '#FFFFFF') > 3 ? T.colors.pri : '#0F172A') + '">' + esc(T.short) + '</span><span style="font-size:12px;color:#475569">' + esc(T.name) + (s === homeS ? ' · Home' : ' · Away') + '</span></span></div>';
   let h = '<div class="sec" style="display:flex;flex-direction:column;gap:14px;border-bottom:3px solid #0F172A;padding-bottom:16px">'
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#475569">GAME REPORT · ' + esc(fmtDate(g.date)).toUpperCase() + (g.rink ? ' · ' + esc(g.rink).toUpperCase() : '') + '</span><span style="font-size:12px;font-weight:800;color:' + (isFinal ? '#FFFFFF' : '#0F172A') + ';background:' + (isFinal ? '#0F172A' : PC[upto]) + ';border-radius:6px;padding:4px 10px">' + status + '</span></div>'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#475569">GAME REPORT · ' + esc(fmtDate(g.date)).toUpperCase() + (g.rink ? ' · ' + esc(g.rink).toUpperCase() : '') + (g.neutral ? ' · NEUTRAL SITE' : '') + '</span><span style="font-size:12px;font-weight:800;color:' + (isFinal ? '#FFFFFF' : '#0F172A') + ';background:' + (isFinal ? '#0F172A' : PC[upto]) + ';border-radius:6px;padding:4px 10px">' + status + '</span></div>'
     + '<div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px">' + teamHead(homeT, homeS) + '<span class="num" style="font-size:58px;line-height:1">' + S.tot[homeS].goals + ' – ' + S.tot[awayS].goals + '</span>' + teamHead(awayT, awayS, true) + '</div>'
     + '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:#334155"><b style="letter-spacing:.04em">Period colors</b>' + keyLine + '<span style="flex:1"></span><span>' + (isFinal ? 'All periods shown equally' : 'Newest period bold, earlier periods faded') + '</span></div></div>';
 
@@ -2126,7 +2476,31 @@ function reportDoc(g, upto, isFinal) {
       + row('Goals', 'goals') + row('Shots on goal', 'sog') + row('Shot attempts', 'att') + (g.track.hits ? row('Hits', 'hits') : '') + (g.track.tos || S.tot.m.tos + S.tot.o.tos ? row('Giveaways', 'tos') : '') + (S.tot.m.ice + S.tot.o.ice ? row('Icings', 'ice') : '') + (S.tot.m.off + S.tot.o.off ? row('Offsides', 'off') : '') + (S.tot.m.cov + S.tot.o.cov ? row('Goalie covers', 'cov') : '') + (g.track.pens ? row('Penalty minutes', 'pim') : '') + (S.tot.m.fow + S.tot.o.fow ? foWonRow(s) + fopRow(s) : '')
       + '</tbody></table></div>';
   };
-  h += '<div class="sec" style="display:flex;flex-direction:column;gap:10px"><h3>Team totals by period</h3>' + tblock('m', m) + tblock('o', o) + '</div>';
+  const L = homeS, Rt = awayS; const cL = repColor(g, L), cR = repColor(g, Rt);
+  const anyFO0 = S.tot.m.fow + S.tot.o.fow > 0;
+  const per = cols.filter(played);
+  const bars = [['Goals', 'goals'], ['Shots on goal', 'sog'], ['Shot attempts', 'att']]
+    .concat(anyFO0 ? [['Faceoffs won', 'fo']] : [])
+    .concat(g.track.hits ? [['Hits', 'hits']] : [])
+    .concat(g.track.tos && S.tot.m.tos + S.tot.o.tos ? [['Giveaways', 'tos']] : [])
+    .concat(g.track.pens ? [['Penalty minutes', 'pim']] : [])
+    .concat(S.tot.m.ice + S.tot.o.ice ? [['Icings', 'ice']] : []).concat(S.tot.m.off + S.tot.o.off ? [['Offsides', 'off']] : []).concat(S.tot.m.cov + S.tot.o.cov ? [['Goalie covers', 'cov']] : []);
+  const val = (s2, key, p) => key === 'fo' ? (p ? S.team[s2].fow[p] || 0 : S.tot[s2].fow) : (p ? S.team[s2][key][p] || 0 : S.tot[s2][key]);
+  const foTot = (p) => (p ? (S.team.m.fow[p] || 0) + (S.team.o.fow[p] || 0) : S.tot.m.fow + S.tot.o.fow);
+  const pct = (a2, t) => (t ? Math.round(a2 / t * 100) + '%' : '–');
+  const split = (a2, b2, h2) => { const t = a2 + b2; const pa = t ? a2 / t * 100 : 50; return '<i style="height:' + h2 + 'px"><em style="width:' + pa.toFixed(1) + '%;background:' + (t ? cL : '#E2E8F0') + '"></em><em style="width:' + (100 - pa).toFixed(1) + '%;background:' + (t ? cR : '#E2E8F0') + '"></em></i>'; };
+  const barRow = ([lab, key]) => {
+    const a2 = val(L, key), b2 = val(Rt, key), t = a2 + b2;
+    const big = (v, c, win) => key === 'fo' ? '<b class="num pc2" style="color:' + (win ? c : '#64748B') + '">' + pct(v, t) + '<small>' + v + ' of ' + t + '</small></b>' : '<b class="num" style="color:' + (win ? c : '#64748B') + '">' + v + '</b>';
+    const sub = per.length > 1 || !isFinal ? '<span class="glq">' + per.map((p) => { const x = val(L, key, p), y = val(Rt, key, p);
+      return '<span' + (!repFinal && p !== upto ? ' class="old"' : '') + '><b style="color:' + PD[p] + '">' + p + '</b> <span class="' + (x > y ? 'w' : '') + '" style="color:' + cL + '">' + x + '</span>–<span class="' + (y > x ? 'w' : '') + '" style="color:' + cR + '">' + y + '</span></span>'; }).join('') + '</span>' : '';
+    return '<div class="glb"><div class="gl">' + big(a2, cL, a2 >= b2 && t) + '<div><span>' + lab + '</span>' + split(a2, b2, 10) + sub + '</div>' + big(b2, cR, b2 >= a2 && t) + '</div></div>';
+  };
+  const ppRow = g.track.pens ? '<div class="gl"><b class="num" style="font-size:18px">' + S.team[L].ppg + '/' + S.team[L].ppo + '</b><div><span>Power play (goals / chances)</span></div><b class="num" style="font-size:18px">' + S.team[Rt].ppg + '/' + S.team[Rt].ppo + '</b></div>' : '';
+  const kp = keyPoints(g, S, upto, isFinal);
+  h += '<div class="sec glance"><div class="glh"><span>' + logoHTML(gTeam(g, L), 22) + esc(gTeam(g, L).short) + '</span><h3>' + (isFinal ? 'The game at a glance' : 'Through ' + esc(periodName(upto))) + '</h3><span>' + esc(gTeam(g, Rt).short) + logoHTML(gTeam(g, Rt), 22) + '</span></div>' + bars.map(barRow).join('') + ppRow + '</div>';
+  if (kp.length) h += '<div class="sec keyp"><h3>Key points</h3><ul>' + kp.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
+
 
   // scoring + special teams
   const goals = S.goals.map((e) => {
@@ -2145,40 +2519,32 @@ function reportDoc(g, upto, isFinal) {
   const teamPage = (s, T) => {
     const col = repColor(g, s); const out = [];
     const ids = dressedIds(g, T);
-    const list = sortedPlayers(T).filter((p) => p.pos !== 'G' && (ids.indexOf(p.id) >= 0 || S.players[s][p.id])).map((p) => ({ p, X: S.players[s][p.id] }));
-    if (S.players[s].TEAM) list.push({ p: { num: '', last: 'Team', first: 'unassigned', pos: '' }, X: S.players[s].TEAM });
-    const sumv = (o2) => Object.values(o2).reduce((a, b) => a + b, 0);
-    const tot = { s: {}, on: 0, miss: 0, blk: 0, g: 0, a: 0, h: 0, to: 0, pim: 0, fow: 0, fol: 0 };
-    const showTO = g.track.tos || S.tot.m.tos + S.tot.o.tos > 0;
-    const pct = (a, b) => b ? (a / b * 100).toFixed(0) + '%' : '–';
-    const z = (X, k) => (X ? X[k] : 0);
-    const rowHTML = ({ p, X }) => {
-      cols.forEach((c) => { tot.s[c] = (tot.s[c] || 0) + (X ? X.s[c] || 0 : 0); });
-      const hits = X ? sumv(X.h) : 0;
-      ['on', 'miss', 'blk', 'g', 'a', 'to', 'pim', 'fow', 'fol'].forEach((k) => { tot[k] += z(X, k); }); tot.h += hits;
-      const att = z(X, 'on') + z(X, 'miss') + z(X, 'blk');
-      const empty = !X || (att + z(X, 'g') + z(X, 'a') + hits + z(X, 'to') + z(X, 'pim') + z(X, 'fow') + z(X, 'fol') === 0);
-      const em = (v) => v ? 'font-weight:800;color:#0F172A' : 'color:#64748B';
-      return '<tr style="' + (empty ? 'opacity:.42' : '') + '"><td style="text-align:left;border-left:4px solid ' + col + ';padding-left:6px" class="num"><span style="font-size:16px">' + esc(p.num) + '</span></td><td style="text-align:left;white-space:nowrap"><b>' + esc(p.last || '') + '</b>' + (p.first ? ', ' + esc(p.first) : '') + ' <span style="font-size:10.5px;color:#64748B">' + esc(p.pos || '') + '</span></td>'
-        + cols.map((c) => cell(c, X ? X.s[c] || 0 : 0)).join('')
-        + '<td class="grp" style="font-weight:700">' + z(X, 'on') + '</td><td>' + z(X, 'miss') + '</td><td>' + z(X, 'blk') + '</td><td style="font-weight:800">' + att + '</td><td>' + pct(z(X, 'g'), z(X, 'on')) + '</td>'
-        + '<td class="grp" style="' + em(z(X, 'g')) + '">' + z(X, 'g') + '</td><td style="' + em(z(X, 'a')) + '">' + z(X, 'a') + '</td>'
-        + (g.track.hits ? '<td class="grp">' + hits + '</td>' : '') + (showTO ? '<td>' + z(X, 'to') + '</td>' : '') + (g.track.pens ? '<td style="' + (z(X, 'pim') ? 'font-weight:700;color:#B91C1C' : 'color:#64748B') + '">' + z(X, 'pim') + '</td>' : '')
-        + (anyFO ? '<td class="grp" style="white-space:nowrap">' + (z(X, 'fow') + z(X, 'fol') ? z(X, 'fow') + '–' + z(X, 'fol') : '–') + '</td><td>' + (z(X, 'fow') + z(X, 'fol') ? fpct(z(X, 'fow'), z(X, 'fol')) : '–') + '</td>' : '') + '</tr>';
-    };
-    const n = cols.length;
-    const head = '<thead><tr style="font-size:10.5px;color:#475569"><th></th><th></th><th colspan="' + n + '" style="border-bottom:1px solid #CBD5E1">Shots on goal by period</th><th colspan="4" class="grp" style="border-bottom:1px solid #CBD5E1">Shot attempts</th><th></th><th colspan="2" class="grp"></th>' + (g.track.hits ? '<th class="grp"></th>' : '') + (showTO ? '<th></th>' : '') + (g.track.pens ? '<th></th>' : '') + (anyFO ? '<th colspan="2" class="grp" style="border-bottom:1px solid #CBD5E1">Faceoffs</th>' : '') + '</tr>'
-      + '<tr class="h2r"><th style="text-align:left">#</th><th style="text-align:left">Player</th>' + cols.map(hdrC).join('') + '<th class="grp">On net</th><th>Missed</th><th>Blocked</th><th style="color:#0F172A">Total</th><th>Sh%</th><th class="grp" style="color:#0F172A">G</th><th style="color:#0F172A">A</th>' + (g.track.hits ? '<th class="grp">Hits</th>' : '') + (showTO ? '<th>GV</th>' : '') + (g.track.pens ? '<th>PIM</th>' : '') + (anyFO ? '<th class="grp">W–L</th><th>FO%</th>' : '') + '</tr></thead>';
-    const band = (cont) => '<div class="band" style="background:' + col + ';color:' + readable(col) + '">' + logoHTML(T, 26) + '<b>' + esc(T.short) + '</b><span>' + (cont ? 'players (continued)' : esc(T.name) + ' · players') + '</span></div>';
-    const CH = 22; const bodies = [];
-    for (let i = 0; i < list.length; i += CH) bodies.push(list.slice(i, i + CH).map(rowHTML).join(''));
-    if (!bodies.length) bodies.push('');
-    const totRow = '<tr style="border-top:2px solid #0F172A;font-weight:800"><td style="border-left:4px solid ' + col + '"></td><td style="text-align:left">Team totals</td>' + cols.map((c) => cell(c, tot.s[c] || 0)).join('') + '<td class="grp">' + tot.on + '</td><td>' + tot.miss + '</td><td>' + tot.blk + '</td><td>' + (tot.on + tot.miss + tot.blk) + '</td><td>' + pct(tot.g, tot.on) + '</td><td class="grp">' + tot.g + '</td><td>' + tot.a + '</td>' + (g.track.hits ? '<td class="grp">' + tot.h + '</td>' : '') + (showTO ? '<td>' + tot.to + '</td>' : '') + (g.track.pens ? '<td>' + tot.pim + '</td>' : '') + (anyFO ? '<td class="grp">' + tot.fow + '–' + tot.fol + '</td><td>' + fpct(tot.fow, tot.fol) + '</td>' : '') + '</tr>';
-    bodies.forEach((b, i) => {
-      const last = i === bodies.length - 1;
-      out.push('<div class="sec' + (i === 0 ? ' newpage' : '') + '" style="display:flex;flex-direction:column;gap:6px">' + band(i > 0) + '<table class="ptab" style="font-size:12px">' + head + '<tbody>' + b + (last ? totRow : '') + '</tbody></table>'
-        + (last ? '<span style="font-size:11px;color:#475569">Blocked = this player’s shots blocked by an opponent. Individual shot blocks are not tracked. Sh% = goals ÷ shots on net. GV = giveaways. FO% = faceoffs won ÷ faceoffs taken. Faded rows: no recorded stats.</span>' : '') + '</div>');
-    });
+    const all = sortedPlayers(T).filter((p) => p.pos !== 'G' && (ids.indexOf(p.id) >= 0 || S.players[s][p.id])).map((p) => ({ p, X: S.players[s][p.id] }));
+    const sumv = (o2) => Object.values(o2).reduce((x, y) => x + y, 0);
+    const z = (X, k2) => (X ? X[k2] || 0 : 0);
+    const att = (X) => z(X, 'on') + z(X, 'miss') + z(X, 'blk'); const hits = (X) => (X ? sumv(X.h) : 0);
+    const has = ({ X }) => X && (att(X) + z(X, 'g') + z(X, 'a') + hits(X) + z(X, 'to') + z(X, 'pim') + z(X, 'fow') + z(X, 'fol') + Math.abs(z(X, 'pm')) > 0 || (X && X.pm === 0 && S.pmOn && false));
+    const list = all.filter(has), idle = all.filter((x) => !has(x));
+    if (S.players[s].TEAM) list.push({ p: { num: '', last: 'Team', first: 'not sure who', pos: '' }, X: S.players[s].TEAM, team: true });
+    const showTO = g.track.tos || S.tot.m.tos + S.tot.o.tos > 0; const showPM = !!S.pmOn;
+    const C = [['G', (X) => z(X, 'g')], ['A', (X) => z(X, 'a')], ['P', (X) => z(X, 'g') + z(X, 'a')]]
+      .concat(showPM ? [['+/−', (X) => z(X, 'pm'), 'pm']] : [])
+      .concat([['SOG', (X) => z(X, 'on')], ['Att', att], ['Sh%', (X) => (z(X, 'on') ? Math.round(z(X, 'g') / z(X, 'on') * 100) + '%' : '–'), 'txt']])
+      .concat(g.track.hits ? [['Hits', hits]] : []).concat(showTO ? [['GV', (X) => z(X, 'to')]] : []).concat(g.track.pens ? [['PIM', (X) => z(X, 'pim')]] : [])
+      .concat(anyFO ? [['FO', (X) => (z(X, 'fow') + z(X, 'fol') ? z(X, 'fow') + '–' + z(X, 'fol') : '–'), 'txt']] : []);
+    const best = C.map(([, f, kind]) => kind ? null : Math.max(0, ...list.filter((r) => !r.team).map((r) => f(r.X))));
+    const fmtv = (v, kind, ci) => { if (kind === 'txt') return v === '–' ? '<span class="z">–</span>' : v; if (kind === 'pm') return v > 0 ? '<b style="color:#15803D">+' + v + '</b>' : v < 0 ? '<b style="color:#B91C1C">' + v + '</b>' : '<span class="z">0</span>'; return v ? (best[ci] && v === best[ci] ? '<b class="hi">' + v + '</b>' : '<b>' + v + '</b>') : '<span class="z">0</span>'; };
+    const rowHTML = ({ p, X, team }) => '<tr' + (team ? ' style="color:#475569"' : '') + '><td class="nm"><span class="num" style="border-left:4px solid ' + col + '">' + esc(p.num) + '</span><b>' + esc(p.last || '') + '</b>' + (p.first ? ' ' + esc(p.first) : '') + (p.pos ? ' <em>' + esc(p.pos) + '</em>' : '') + '</td>'
+      + C.map(([, f, kind], ci) => '<td' + (ci === 3 || (ci === 3 + (showPM ? 1 : 0)) ? ' class="grp"' : '') + '>' + fmtv(f(X), kind, ci) + '</td>').join('') + '</tr>';
+    const totX = { on: 0, miss: 0, blk: 0, g: 0, a: 0, to: 0, pim: 0, fow: 0, fol: 0, pm: 0, h: {} }; let th = 0;
+    list.forEach(({ X }) => { if (!X) return; ['on', 'miss', 'blk', 'g', 'a', 'to', 'pim', 'fow', 'fol'].forEach((k2) => { totX[k2] += X[k2] || 0; }); th += hits(X); });
+    totX.h = { all: th };
+    const totRow = '<tr class="tot"><td class="nm" style="text-align:left">Team totals</td>' + C.map(([lab, f, kind], ci) => '<td' + (ci === 3 || (ci === 3 + (showPM ? 1 : 0)) ? ' class="grp"' : '') + '>' + (kind === 'pm' ? '' : f(totX)) + '</td>').join('') + '</tr>';
+    const head = '<thead><tr class="h2r"><th style="text-align:left">Player</th>' + C.map(([lab], ci) => '<th' + (ci === 3 || (ci === 3 + (showPM ? 1 : 0)) ? ' class="grp"' : '') + '>' + lab + '</th>').join('') + '</tr></thead>';
+    const band = '<div class="band" style="background:' + col + ';color:' + readable(col) + '">' + logoHTML(T, 26) + '<b>' + esc(T.short) + '</b><span>' + esc(T.name) + ' · players</span></div>';
+    out.push('<div class="sec' + (s === homeS ? ' newpage' : '') + '" style="display:flex;flex-direction:column;gap:6px">' + band + '<table class="ptab2">' + head + '<tbody>' + list.map(rowHTML).join('') + totRow + '</tbody></table>'
+      + (idle.length ? '<span class="idle">No stats recorded: ' + idle.map(({ p }) => '#' + esc(p.num) + ' ' + esc(p.last || '')).join(', ') + '</span>' : '')
+      + '<span class="foot">G goals · A assists · P points' + (showPM ? ' · +/− plus/minus (power-play goals don’t count)' : '') + ' · SOG shots on goal · Att all shot attempts · Sh% goals ÷ SOG' + (showTO ? ' · GV giveaways' : '') + (anyFO ? ' · FO faceoffs won–lost' : '') + '. Highlighted = team leader.</span></div>');
     if (g.track.goalies) {
       const gl = Object.keys(S.goalies[s]).map((id) => ({ p: playerOf(g, s, id), L: goalieLine(S, s, id) })).filter((x) => x.L);
       out.push('<div class="sec" style="display:flex;flex-direction:column;gap:6px"><h3 style="border-left:6px solid ' + col + ';padding-left:8px">' + esc(T.short) + ' goalies</h3>' + (gl.length ? '<table style="font-size:12.5px"><thead><tr class="h2r"><th style="text-align:left">Goalie</th><th>Min</th>' + cols.map((c) => '<th style="' + pcellStyle(c, upto, true) + ';font-weight:800">SA ' + c + '</th>').join('') + '<th style="color:#0F172A">SA</th><th>Saves</th><th>GA</th><th style="color:#0F172A">SV%</th><th>GAA</th></tr></thead><tbody>'
@@ -2195,7 +2561,7 @@ function reportDoc(g, upto, isFinal) {
     }
     return out.join('');
   };
-  h += teamPage('m', m) + teamPage('o', o);
+  h += teamPage(homeS, homeS === 'm' ? m : o) + teamPage(awayS, awayS === 'm' ? m : o);
 
   // ---------- maps page ----------
   const spread = (pts) => {
@@ -2262,11 +2628,28 @@ function reportDoc(g, upto, isFinal) {
   // penalties + highlights
   const pens = S.pens.map((e) => '<tr><td><span class="pc" style="background:' + PC[e.period] + ';opacity:' + (e.period === upto ? 1 : 0.55) + '">' + e.period + '</span></td><td>' + esc(e.at) + '</td><td>' + logoHTML(gTeam(g, e.t), 22) + '</td><td style="text-align:left;white-space:nowrap"><b>' + esc(pNameShort(g, e.t, e.pid)) + '</b></td><td style="text-align:left">' + esc(e.inf || '') + '</td><td style="font-weight:800">' + e.min + '</td></tr>').join('');
   const hl = highlights(g, S, upto, isFinal);
-  h += '<div class="sec" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px">'
+  h += '<div class="sec" style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px">'
     + (g.track.pens ? '<div style="display:flex;flex-direction:column;gap:8px"><h3>Penalties</h3>' + (pens ? '<table style="font-size:13px"><thead><tr class="h2r"><th>Per</th><th>Time</th><th></th><th style="text-align:left">Player</th><th style="text-align:left">Infraction</th><th>Min</th></tr></thead><tbody>' + pens + '</tbody></table>' : '<span style="font-size:13px;color:#475569">No penalties.</span>') + '</div>' : '<div></div>')
-    + '<div style="display:flex;flex-direction:column;gap:8px"><h3>' + (isFinal ? 'Game notes' : 'In the ' + esc(periodName(upto))) + '</h3><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.45">' + hl.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>';
+    + '</div>';
   h += '<div class="sec repfoot" style="border-top:1px solid #CBD5E1;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;color:#475569"><span>Tracked rinkside' + (db.settings.trackerName ? ' by ' + esc(db.settings.trackerName) : '') + ' · unofficial stats</span><span>' + (isFinal ? 'Final report' : 'Next update after the ' + nextLabel(g, upto)) + '</span></div>';
   return h;
+}
+function keyPoints(g, S, upto, isFinal) {
+  const out = []; const T = { m: gTeam(g, 'm'), o: gTeam(g, 'o') };
+  const sumv = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  const when = isFinal ? '' : ' in ' + upto;
+  const nm = (s, id) => esc(pNameShort(g, s, id));
+  const top = (s, f) => { let b = null, bv = 0; Object.keys(S.players[s]).forEach((id) => { if (id === 'TEAM') return; const v = f(S.players[s][id]); if (v > bv) { bv = v; b = id; } }); return b ? { id: b, v: bv } : null; };
+  const pts = []; ['m', 'o'].forEach((s) => Object.keys(S.players[s]).forEach((id) => { if (id === 'TEAM') return; const X = S.players[s][id]; if (X.g + X.a) pts.push({ s, id, g: X.g, a: X.a }); }));
+  pts.sort((a, b) => (b.g + b.a) - (a.g + a.a) || b.g - a.g);
+  if (pts.length) out.push('<b>Scoring:</b> ' + pts.slice(0, 4).map((x) => nm(x.s, x.id) + ' (' + esc(nice(T[x.s])) + ') ' + x.g + 'G ' + x.a + 'A').join(' · '));
+  const sh = ['m', 'o'].map((s) => { const l = top(s, (X) => isFinal ? sumv(X.s) : X.s[upto] || 0); return l ? nm(s, l.id) + ' ' + l.v : null; });
+  if (sh[0] || sh[1]) out.push('<b>Most shots on goal' + when + ':</b> ' + ['m', 'o'].map((s, i) => sh[i] ? esc(nice(T[s])) + ' ' + sh[i] : '').filter(Boolean).join(' · '));
+  if (g.track.hits) { const hh = ['m', 'o'].map((s) => { const l = top(s, (X) => isFinal ? sumv(X.h) : X.h[upto] || 0); return l ? esc(nice(T[s])) + ' ' + nm(s, l.id) + ' ' + l.v : null; }).filter(Boolean); if (hh.length) out.push('<b>Most hits' + when + ':</b> ' + hh.join(' · ')); }
+  if (S.pmOn) { const pm = []; ['m', 'o'].forEach((s) => Object.keys(S.players[s]).forEach((id) => { const v = S.players[s][id].pm; if (v && id !== 'TEAM') pm.push({ s, id, v }); })); pm.sort((a, b) => b.v - a.v); if (pm.length) out.push('<b>Best plus/minus:</b> ' + pm.slice(0, 3).map((x) => nm(x.s, x.id) + ' ' + (x.v > 0 ? '+' : '') + x.v).join(' · ')); }
+  if (g.track.goalies) { const gl = []; ['m', 'o'].forEach((s) => Object.keys(S.goalies[s]).forEach((id) => { const L = goalieLine(S, s, id); const p = playerOf(g, s, id); if (!L || !p || !L.sa) return; gl.push('#' + esc(p.num) + ' ' + esc(p.last) + ' ' + (L.sa - L.ga) + ' of ' + L.sa + ' saved'); })); if (gl.length) out.push('<b>Goalies:</b> ' + gl.join(' · ')); }
+  const fw = S.tot.m.fow, fl = S.tot.m.fol; if (fw + fl) out.push('<b>Faceoffs:</b> ' + esc(nice(T.m)) + ' won ' + fw + ' of ' + (fw + fl) + ' (' + Math.round(fw / (fw + fl) * 100) + '%)');
+  return out;
 }
 function nextLabel(g, upto) { const all = periodsOf(g); const n = all[all.indexOf(upto) + 1]; return n ? periodName(n) : 'game'; }
 function leader(g, S, s, fn) {
@@ -2608,7 +2991,7 @@ function seasonDoc(D) {
     + '<div style="display:flex;gap:18px;text-align:center"><div><div class="num" style="font-size:40px;line-height:1">' + rec(S) + '</div><div style="font-size:11px;font-weight:700;color:#475569">SEASON (W–L' + (S.t ? '–T' : '') + ')</div></div><div><div class="num" style="font-size:40px;line-height:1;color:#475569">' + (W.gp ? rec(W) : '–') + '</div><div style="font-size:11px;font-weight:700;color:#475569">LAST WEEK</div></div></div></div></div>';
   // games list
   h += '<div class="sec" style="display:flex;flex-direction:column;gap:6px"><h3>Games</h3><table style="font-size:12.5px"><thead><tr class="h2r"><th style="text-align:left">Date</th><th style="text-align:left">Opponent</th><th></th><th>Result</th><th>SOG</th><th>PP</th><th>PK</th><th>FO%</th></tr></thead><tbody>'
-    + (D.games.map((x) => { const S2 = x.S; return '<tr style="' + (x.week ? 'background:#FFF7E6;font-weight:600' : '') + '"><td style="text-align:left;white-space:nowrap;border-left:4px solid ' + (x.week ? col : 'transparent') + ';padding-left:6px">' + esc(fmtD(x.g.date)) + '</td><td style="text-align:left;white-space:nowrap">' + logoHTML(x.oppTeam, 20) + ' ' + esc(x.oppTeam.name) + '</td><td style="color:#64748B">' + ((x.side === 'm') === x.g.home ? 'Home' : 'Away') + '</td><td style="font-weight:800;color:' + (x.res === 'W' ? '#15803D' : x.res === 'L' ? '#B91C1C' : '#334155') + '">' + x.res + ' ' + x.gf + '–' + x.ga + (x.extra ? ' ' + x.extra : '') + (x.g.endAt && x.g.endAt.reason === 'Mercy rule' ? ' (mercy)' : '') + '</td><td>' + S2.tot[x.side].sog + '–' + S2.tot[x.opp].sog + '</td><td>' + S2.team[x.side].ppg + '/' + S2.team[x.side].ppo + '</td><td>' + (S2.team[x.opp].ppo - S2.team[x.opp].ppg) + '/' + S2.team[x.opp].ppo + '</td><td>' + pctTxt(S2.team[x.side].fo.w, S2.team[x.side].fo.w + S2.team[x.side].fo.l) + '</td></tr>'; }).join('') || '<tr><td colspan="8" style="color:#475569;padding:12px">No finished games yet.</td></tr>')
+    + (D.games.map((x) => { const S2 = x.S; return '<tr style="' + (x.week ? 'background:#FFF7E6;font-weight:600' : '') + '"><td style="text-align:left;white-space:nowrap;border-left:4px solid ' + (x.week ? col : 'transparent') + ';padding-left:6px">' + esc(fmtD(x.g.date)) + '</td><td style="text-align:left;white-space:nowrap">' + logoHTML(x.oppTeam, 20) + ' ' + esc(x.oppTeam.name) + '</td><td style="color:#64748B">' + (x.g.neutral ? 'Neutral' : (x.side === 'm') === x.g.home ? 'Home' : 'Away') + '</td><td style="font-weight:800;color:' + (x.res === 'W' ? '#15803D' : x.res === 'L' ? '#B91C1C' : '#334155') + '">' + x.res + ' ' + x.gf + '–' + x.ga + (x.extra ? ' ' + x.extra : '') + (x.g.endAt && x.g.endAt.reason === 'Mercy rule' ? ' (mercy)' : '') + '</td><td>' + S2.tot[x.side].sog + '–' + S2.tot[x.opp].sog + '</td><td>' + S2.team[x.side].ppg + '/' + S2.team[x.side].ppo + '</td><td>' + (S2.team[x.opp].ppo - S2.team[x.opp].ppg) + '/' + S2.team[x.opp].ppo + '</td><td>' + pctTxt(S2.team[x.side].fo.w, S2.team[x.side].fo.w + S2.team[x.side].fo.l) + '</td></tr>'; }).join('') || '<tr><td colspan="8" style="color:#475569;padding:12px">No finished games yet.</td></tr>')
     + '</tbody></table><span style="font-size:11px;color:#475569">Highlighted rows were played last week. PK = penalties killed / times shorthanded. Only finished games are included.</span></div>';
   // team totals
   const per = (v) => (S.gp ? (v / S.gp).toFixed(1) : '–');
@@ -2801,6 +3184,7 @@ const A = {
     if (!setOtCount(g, otCountOf(g) + (+el.dataset.v))) { toast('That overtime already has entries. Delete them first.'); return; }
     save(); render();
   },
+  gsite(el) { const g = gameById(ui.setupId); const v = el.dataset.v; if (v === 'neutral') g.neutral = true; else { g.neutral = false; g.home = v === 'home'; } save(); render(); },
   gviewSet(el) { const g = gameById(ui.setupId); const V = gview(g); const k = el.dataset.k; V[k] = k === 'usual' ? el.dataset.v === 'true' : el.dataset.v; save(); render(); },
   gtrack(el) { const g = gameById(ui.setupId); g.track[el.dataset.k] = !g.track[el.dataset.k]; save(); render(); },
   toggleDressed(el) {
@@ -2910,6 +3294,7 @@ const A = {
     db.teams = db.teams.filter((x) => x.id !== t.id); ui.teamId = null; save(); render();
   },
   /* settings */
+  setVoice(el) { db.settings[el.dataset.k] = el.dataset.v === 'true'; save(); render(); },
   async exportBackup() {
     await saveBackup('Backup saved to your Downloads.');
   },
@@ -2963,8 +3348,8 @@ function onBind(el, live) {
   if (rerender) render();
 }
 function toast(msg) {
-  ui.toast = msg; renderLayer();
-  clearTimeout(toast.t); toast.t = setTimeout(() => { ui.toast = null; renderLayer(); }, 3400);
+  ui.toast = msg; ui.toastUndo = ui.view === 'game' && ui.lastLog && Date.now() - ui.lastLog.at < 600 ? ui.lastLog.id : null; renderLayer();
+  clearTimeout(toast.t); toast.t = setTimeout(() => { ui.toast = null; ui.toastUndo = null; renderLayer(); }, ui.toastUndo ? 5500 : 3400);
 }
 function renderLayer() {
   const L = document.getElementById('layer');
@@ -2975,8 +3360,10 @@ function renderLayer() {
   if (ui.view === 'game' && ui.g && ui.g.icing) { const fg = curGame(); if (fg) h += icingPickHTML(fg); }
   if (ui.view === 'game' && ui.g && ui.g.quick) { const fg = curGame(); if (fg) h += quickPickHTML(fg); }
   if (ui.view === 'game' && ui.g && ui.g.wheel && !ui.g.picker) { const fg = curGame(); if (fg) h += wheelHTML(fg); }
+  if (ui.view === 'game' && ui.g && ui.g.pm) { const fg = curGame(); if (fg) h += pmHTML(fg); }
   if (ui.busy) h += '<div class="busy" role="status">' + esc(ui.busy) + '</div>';
-  if (ui.toast) h += '<div class="toast" role="status">' + esc(ui.toast) + '</div>';
+  if (ui.view === 'game') h += voiceBubbleHTML();
+  if (ui.toast) h += '<div class="toast" role="status"><span>' + esc(ui.toast) + '</span>' + (ui.toastUndo ? '<button data-a="toastUndo">Undo</button>' : '') + '</div>';
   L.innerHTML = h;
 }
 function render() {
